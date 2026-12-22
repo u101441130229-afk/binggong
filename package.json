@@ -17,6 +17,7 @@
     "report": "node scripts/make-report.js",
     "copyright": "node scripts/make-copyright-code.js",
     "assets": "node scripts/optimize-assets.js",
+    "compare:prompts": "node scripts/compare-prompts.js",
     "test": "node --experimental-vm-modules --test scripts/kimi.test.js scripts/prompts.test.js"
   },
   "dependencies": {
