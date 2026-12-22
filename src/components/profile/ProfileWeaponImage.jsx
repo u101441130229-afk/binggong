@@ -9,7 +9,7 @@ export default function ProfileWeaponImage({ src, color, typeName }) {
   if (errored) return null;
 
   return (
-    <div style={{ position: "relative", width: "100%", overflow: "hidden", maxHeight: 260, background: "#050a14" }}>
+    <div style={{ position: "relative", width: "100%", overflow: "hidden", aspectRatio: "16/9", background: "#050a14" }}>
       <img
         src={src}
         alt={typeName + " 画像配图"}
@@ -24,7 +24,6 @@ export default function ProfileWeaponImage({ src, color, typeName }) {
           height: "100%",
           objectFit: "cover",
           display: "block",
-          maxHeight: 260,
           opacity: loaded ? 1 : 0,
           transition: "opacity 0.6s ease",
         }}
