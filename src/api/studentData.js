@@ -24,12 +24,14 @@ export function fetchMyActivities(userId) {
   });
 }
 
-export async function saveAssessment(userId, raw, lvls, profileType, matchInfo) {
+export async function saveAssessment(userId, raw, lvls, profileType, matchInfo, extraScores = {}) {
+  const scores = { raw, lvls, ...extraScores };
+  if (matchInfo) scores.matchInfo = matchInfo;
   const { data, error } = await supabase
     .from("assessment_results")
     .insert({
       user_id: userId,
-      scores: { raw, lvls, matchInfo },
+      scores,
       profile_type: profileType,
     })
     .select("id,user_id,scores,profile_type,created_at")

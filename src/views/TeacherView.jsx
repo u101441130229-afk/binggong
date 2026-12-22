@@ -15,8 +15,9 @@ import {
   purple,
   red,
   text1,
+  yellow,
 } from "../constants.js";
-import { EVENT_LABELS, buildRosterCsv, buildStudentRecords } from "../api/analytics.js";
+import { EVENT_LABELS, buildRosterCsv, buildStudentRecords, sortRecordsForTeacher } from "../api/analytics.js";
 import { requestAi } from "../api/ai.js";
 import { fetchTeacherSnapshot } from "../api/dataAccess.js";
 import { downloadTextFile } from "../fileUtils.js";
@@ -63,7 +64,9 @@ export default function TeacherView() {
       fetchTeacherSnapshot()
         .then(function (snapshot) {
           if (!mounted) return;
-          const nextRecords = buildStudentRecords(snapshot.students, snapshot.assessments, snapshot.activities);
+          const nextRecords = sortRecordsForTeacher(
+            buildStudentRecords(snapshot.students, snapshot.assessments, snapshot.activities)
+          );
           setRecords(nextRecords);
           setSelectedId(function (previous) {
             if (
@@ -113,6 +116,8 @@ export default function TeacherView() {
         if (classFilter !== "all" && item.classCode !== classFilter) return false;
         if (statusFilter === "assessed" && !item.profile) return false;
         if (statusFilter === "unassessed" && item.profile) return false;
+        if (statusFilter === "care_guide" && !item.isGuide) return false;
+        if (statusFilter === "care_talk" && !item.wantsTalk) return false;
         if (!keyword) return true;
         return item.name.toLowerCase().includes(keyword) || item.loginId.toLowerCase().includes(keyword);
       });
@@ -126,6 +131,12 @@ export default function TeacherView() {
     }) || null;
   const assessedCount = records.filter(function (item) {
     return item.profile;
+  }).length;
+  const guideCount = records.filter(function (item) {
+    return item.isGuide;
+  }).length;
+  const talkCount = records.filter(function (item) {
+    return item.wantsTalk;
   }).length;
   const classRecords = selectedStudent
     ? records.filter(function (item) {
@@ -370,9 +381,42 @@ export default function TeacherView() {
                 }}
               >
                 <option value="all">全部状态</option>
+                <option value="care_guide">重点引导型</option>
+                <option value="care_talk">希望约谈</option>
                 <option value="assessed">已完成测评</option>
                 <option value="unassessed">未完成测评</option>
               </select>
+            </div>
+            <div style={{ display: "flex", gap: 8, marginBottom: 10, flexWrap: "wrap", alignItems: "center" }}>
+              <span style={{ fontSize: 12, color: gray3 }}>关怀筛选：</span>
+              {[
+                { key: "all", label: "全部", count: records.length, color: purple },
+                { key: "care_talk", label: "希望约谈", count: talkCount, color: yellow },
+                { key: "care_guide", label: "重点引导型", count: guideCount, color: red },
+              ].map(function (chip) {
+                const active = statusFilter === chip.key;
+                return (
+                  <button
+                    key={chip.key}
+                    type="button"
+                    onClick={function () {
+                      setStatusFilter(active && chip.key !== "all" ? "all" : chip.key);
+                    }}
+                    style={{
+                      padding: "4px 12px",
+                      borderRadius: 999,
+                      fontSize: 12,
+                      fontWeight: active ? 700 : 600,
+                      background: active ? chip.color + "28" : "rgba(30,41,59,0.7)",
+                      border: "1px solid " + (active ? chip.color : "rgba(100,116,139,0.4)"),
+                      color: active ? text1 : gray3,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {chip.label}（{chip.count}）
+                  </button>
+                );
+              })}
             </div>
             <div style={{ fontSize: 11, color: gray2, marginBottom: 8 }}>
               共 {records.length} 名学生，当前筛选出 {filteredRecords.length} 名
@@ -418,6 +462,9 @@ export default function TeacherView() {
                       >
                         <div
                           style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 4,
                             fontSize: 12,
                             fontWeight: 700,
                             whiteSpace: "nowrap",
@@ -425,8 +472,42 @@ export default function TeacherView() {
                             textOverflow: "ellipsis",
                           }}
                         >
-                          {student.name}
+                          <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{student.name}</span>
                         </div>
+                        {(student.wantsTalk || student.isGuide) && (
+                          <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 4 }}>
+                            {student.wantsTalk && (
+                              <span
+                                style={{
+                                  fontSize: 12,
+                                  fontWeight: 700,
+                                  padding: "1px 6px",
+                                  borderRadius: 6,
+                                  background: "rgba(234,179,8,0.18)",
+                                  border: "1px solid rgba(250,204,21,0.45)",
+                                  color: "#facc15",
+                                }}
+                              >
+                                希望约谈
+                              </span>
+                            )}
+                            {student.isGuide && (
+                              <span
+                                style={{
+                                  fontSize: 12,
+                                  fontWeight: 700,
+                                  padding: "1px 6px",
+                                  borderRadius: 6,
+                                  background: "rgba(248,113,113,0.16)",
+                                  border: "1px solid rgba(248,113,113,0.45)",
+                                  color: "#f87171",
+                                }}
+                              >
+                                重点引导型
+                              </span>
+                            )}
+                          </div>
+                        )}
                         <div style={{ fontSize: 10, color: gray2, marginTop: 2 }}>{student.loginId}</div>
                         <div style={{ fontSize: 10, marginTop: 3, color: student.profile ? green : gray2 }}>
                           {student.profile ? "● 已测评" : "○ 未测评"} · {student.classCode}

@@ -34,6 +34,17 @@ export function formatDate(value) {
   });
 }
 
+export function extractCareInfo(row) {
+  if (!row) return { guide: null, isGuide: false, wantsTalk: false, carePriority: 0 };
+  const rawGuide = row.scores?.guide;
+  const guide =
+    rawGuide && typeof rawGuide === "object" ? { q1: rawGuide.q1 ?? null, q2: rawGuide.q2 ?? null } : null;
+  const wantsTalk = guide?.q2 === 2;
+  const isGuide = Boolean(wantsTalk || row.profile_type === "GUIDE" || guide?.q1 === 3);
+  const carePriority = wantsTalk ? 2 : isGuide ? 1 : 0;
+  return { guide, isGuide, wantsTalk, carePriority };
+}
+
 export function buildProfileFromAssessment(row) {
   const scores = row?.scores || {};
   const raw = {};
@@ -42,12 +53,17 @@ export function buildProfileFromAssessment(row) {
     raw[dim] = Number(scores.raw?.[dim]) || 0;
     lvls[dim] = scores.lvls?.[dim] || toLevel(raw[dim]);
   });
+  const care = extractCareInfo(row);
   return {
     raw,
     lvls,
     final: TYPES[row?.profile_type] || TYPES.GROW,
     matchInfo: scores.matchInfo || `测评记录 · ${formatDate(row?.created_at)}`,
     createdAt: row?.created_at || null,
+    guide: care.guide,
+    isGuide: care.isGuide,
+    wantsTalk: care.wantsTalk,
+    carePriority: care.carePriority,
   };
 }
 
@@ -77,6 +93,7 @@ export function buildStudentRecords(profiles, assessments, activities) {
         return row.user_id === profile.id;
       });
       const latest = latestMap.get(profile.id) || null;
+      const builtProfile = latest ? buildProfileFromAssessment(latest) : null;
       return {
         id: profile.id,
         loginId: profile.login_id,
@@ -86,7 +103,10 @@ export function buildStudentRecords(profiles, assessments, activities) {
         groupName: profile.group_name || "",
         assessments: ownAssessments,
         latestAssessment: latest,
-        profile: latest ? buildProfileFromAssessment(latest) : null,
+        profile: builtProfile,
+        isGuide: Boolean(builtProfile?.isGuide),
+        wantsTalk: Boolean(builtProfile?.wantsTalk),
+        carePriority: builtProfile?.carePriority || 0,
         activities: ownActivities,
         activityCounts: summarizeActivityCounts(ownActivities),
       };
@@ -94,6 +114,15 @@ export function buildStudentRecords(profiles, assessments, activities) {
     .sort(function (a, b) {
       return a.loginId.localeCompare(b.loginId);
     });
+}
+
+export function sortRecordsForTeacher(studentRecords) {
+  return studentRecords.slice().sort(function (a, b) {
+    if (b.carePriority !== a.carePriority) {
+      return b.carePriority - a.carePriority;
+    }
+    return a.loginId.localeCompare(b.loginId);
+  });
 }
 
 export function summarizeActivityCounts(activities) {

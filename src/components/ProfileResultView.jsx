@@ -203,6 +203,24 @@ export default function ProfileResultView({
                 {profile.matchInfo}
               </div>
             )}
+            {profile.wantsTalk && (
+              <div
+                data-testid="care-talk-notice"
+                style={{
+                  marginTop: 14,
+                  padding: "10px 14px",
+                  borderRadius: 12,
+                  background: "rgba(34,197,94,0.12)",
+                  border: "1px solid rgba(74,222,128,0.4)",
+                  color: "#4ade80",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  lineHeight: 1.6,
+                }}
+              >
+                已记录，老师可在教师端看到
+              </div>
+            )}
             <button
               onClick={function () {
                 setShowShare(true);

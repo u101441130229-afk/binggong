@@ -50,14 +50,17 @@ function computeProfile(answers) {
     });
 
   const best = candidates[0];
-  const needsGuide = answers.guide_gate_q1 === 3;
+  const guideQ1 = answers.guide_gate_q1 ?? null;
+  const needsGuide = guideQ1 === 3;
+  const guideQ2 = needsGuide ? (answers.guide_gate_q2 ?? null) : null;
+  const guide = { q1: guideQ1, q2: guideQ2 };
   if (needsGuide) {
-    return { raw, lvls, best, final: TYPES.GUIDE, matchInfo: "系统已生成引导建议" };
+    return { raw, lvls, best, final: TYPES.GUIDE, matchInfo: "系统已生成引导建议", guide };
   }
   if (best.similarity < 55) {
-    return { raw, lvls, best, final: TYPES.GROW, matchInfo: `当前最高匹配 ${best.similarity}% · 系统归为成长进行时型` };
+    return { raw, lvls, best, final: TYPES.GROW, matchInfo: `当前最高匹配 ${best.similarity}% · 系统归为成长进行时型`, guide };
   }
-  return { raw, lvls, best, final: best, matchInfo: `匹配度 ${best.similarity}% · 命中 ${best.exact}/8 维` };
+  return { raw, lvls, best, final: best, matchInfo: `匹配度 ${best.similarity}% · 命中 ${best.exact}/8 维`, guide };
 }
 
 function LoadingView({ error, onRetry }) {
@@ -220,7 +223,9 @@ ${computed.matchInfo}
     const computed = computeProfile(answers);
     let saved;
     try {
-      saved = await saveAssessment(user.id, computed.raw, computed.lvls, computed.final.code, computed.matchInfo);
+      saved = await saveAssessment(user.id, computed.raw, computed.lvls, computed.final.code, computed.matchInfo, {
+        guide: computed.guide,
+      });
     } catch {
       throw new Error("测评保存失败，请检查网络后重试");
     }

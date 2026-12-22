@@ -88,6 +88,26 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
         </div>
         {student.profile ? (
           <>
+            {(student.wantsTalk || student.isGuide) && (
+              <div
+                style={{
+                  marginBottom: 10,
+                  padding: "10px 14px",
+                  borderRadius: 10,
+                  background: student.wantsTalk ? "rgba(234,179,8,0.12)" : "rgba(248,113,113,0.1)",
+                  border:
+                    "1px solid " + (student.wantsTalk ? "rgba(250,204,21,0.4)" : "rgba(248,113,113,0.35)"),
+                  color: student.wantsTalk ? "#facc15" : "#f87171",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  lineHeight: 1.6,
+                }}
+              >
+                {student.wantsTalk
+                  ? "★ 希望约谈 · 重点引导型：该生在测评中主动选择“希望老师或辅导员能专门聊聊”，建议优先安排一对一交流。"
+                  : "● 重点引导型：该生需要更多起步阶段的系统化引导，建议结合学习记录跟进关怀。"}
+              </div>
+            )}
             <div
               style={{
                 fontSize: 13,
