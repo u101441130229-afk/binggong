@@ -53,6 +53,7 @@ export default function TeacherView() {
   const [search, setSearch] = useState("");
   const [classFilter, setClassFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [versionFilter, setVersionFilter] = useState("all");
   const [selectedId, setSelectedId] = useState(null);
   const [adviceById, setAdviceById] = useState({});
   const [adviceLoadingId, setAdviceLoadingId] = useState(null);
@@ -118,11 +119,13 @@ export default function TeacherView() {
         if (statusFilter === "unassessed" && item.profile) return false;
         if (statusFilter === "care_guide" && !item.isGuide) return false;
         if (statusFilter === "care_talk" && !item.wantsTalk) return false;
+        if (versionFilter === "v2" && item.profile?.version !== 2) return false;
+        if (versionFilter === "v1" && item.profile?.version !== 1) return false;
         if (!keyword) return true;
         return item.name.toLowerCase().includes(keyword) || item.loginId.toLowerCase().includes(keyword);
       });
     },
-    [records, search, classFilter, statusFilter]
+    [records, search, classFilter, statusFilter, versionFilter]
   );
 
   const selectedStudent =
@@ -385,6 +388,25 @@ export default function TeacherView() {
                 <option value="assessed">已完成测评</option>
                 <option value="unassessed">未完成测评</option>
               </select>
+              <select
+                value={versionFilter}
+                onChange={function (event) {
+                  setVersionFilter(event.target.value);
+                }}
+                style={{
+                  padding: "9px 10px",
+                  borderRadius: 10,
+                  background: "rgba(15,23,42,0.8)",
+                  border: "1px solid rgba(51,65,85,0.5)",
+                  color: text1,
+                  fontSize: 13,
+                  outline: "none",
+                }}
+              >
+                <option value="all">全部版本</option>
+                <option value="v2">V2 量表</option>
+                <option value="v1">V1 旧版</option>
+              </select>
             </div>
             <div style={{ display: "flex", gap: 8, marginBottom: 10, flexWrap: "wrap", alignItems: "center" }}>
               <span style={{ fontSize: 12, color: gray3 }}>关怀筛选：</span>
@@ -510,7 +532,7 @@ export default function TeacherView() {
                           )}
                           <div style={{ fontSize: 12, color: gray2, marginTop: 3 }}>{student.loginId}</div>
                           <div style={{ fontSize: 12, marginTop: 3, color: student.profile ? green : gray2 }}>
-                            {student.profile ? "● 已测评" : "○ 未测评"} · {student.classCode}
+                            {student.profile ? `● 已测评(V${student.profile.version || 1})` : "○ 未测评"} · {student.classCode}
                           </div>
                       </button>
                     );

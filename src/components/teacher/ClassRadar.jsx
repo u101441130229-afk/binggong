@@ -6,16 +6,18 @@ import { computeDimensionAverages } from "../../api/analytics.js";
 const LEVEL_RATIO = { L: 0.25, M: 0.58, H: 0.92 };
 
 export default function ClassRadar({ student, classRecords }) {
-  const classAverages = computeDimensionAverages(classRecords);
-  const assessedPeers = classRecords.filter(function (item) {
-    return item.profile;
-  }).length;
+  const version = student.profile.version || 1;
+  const sameVersionRecords = classRecords.filter(function (item) {
+    return item.profile && (item.profile.version || 1) === version;
+  });
+  const classAverages = computeDimensionAverages(sameVersionRecords, { version });
+  const assessedPeers = sameVersionRecords.length;
   const hasClass = assessedPeers > 1;
   const angleStep = (Math.PI * 2) / DIMS.length;
   const centerX = 160;
   const centerY = 135;
   const radius = 74;
-  const maxDimScore = student.profile.maxDimScore || 8;
+  const maxDimScore = student.profile.maxDimScore || (version === 2 ? 5 : 8);
 
   function point(index, ratio) {
     const angle = -Math.PI / 2 + index * angleStep;
@@ -79,9 +81,11 @@ export default function ClassRadar({ student, classRecords }) {
         }}
       >
         <div>
-          <div style={{ fontSize: 15, color: text1, fontWeight: 700 }}>本班八维画像均值（{student.classCode}）</div>
+          <div style={{ fontSize: 15, color: text1, fontWeight: 700 }}>
+            本班八维画像均值（{student.classCode} · V{version} 量表）
+          </div>
           <div style={{ fontSize: 12, color: gray2, marginTop: 3 }}>
-            已测评 {assessedPeers} 人 · 数据来自本人测评记录
+            同版本已测评 {assessedPeers} 人 · 数据来自本人测评记录
           </div>
         </div>
         <div style={{ display: "flex", gap: 10 }}>

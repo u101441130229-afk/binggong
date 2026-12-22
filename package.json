@@ -15,10 +15,11 @@
     "staff": "node scripts/create-staff.js",
     "smoke": "node scripts/smoke-test.js",
     "report": "node scripts/make-report.js",
+    "export:research": "node scripts/export-research-csv.js",
     "copyright": "node scripts/make-copyright-code.js",
     "assets": "node scripts/optimize-assets.js",
     "compare:prompts": "node scripts/compare-prompts.js",
-    "test": "node --experimental-vm-modules --test scripts/kimi.test.js scripts/prompts.test.js"
+    "test": "node --experimental-vm-modules --test scripts/kimi.test.js scripts/prompts.test.js scripts/survey-v2.test.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

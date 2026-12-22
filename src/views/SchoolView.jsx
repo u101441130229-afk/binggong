@@ -28,6 +28,7 @@ import {
   buildTypeDistribution,
   buildWeeklyAssessments,
   computeDimensionAverages,
+  filterAssessmentsByVersion,
   topAndWeakDimensions,
 } from "../api/analytics.js";
 import { requestAi } from "../api/ai.js";
@@ -37,9 +38,10 @@ import { DimensionPanel, StatCards, TopicHeat } from "../components/school/Schoo
 import { downloadTextFile } from "../fileUtils.js";
 
 export default function SchoolView() {
-  const [records, setRecords] = useState([]);
+  const [students, setStudents] = useState([]);
   const [assessments, setAssessments] = useState([]);
   const [activities, setActivities] = useState([]);
+  const [surveyVersion, setSurveyVersion] = useState(2);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
@@ -54,7 +56,7 @@ export default function SchoolView() {
       fetchSchoolSnapshot()
         .then(function (snapshot) {
           if (!mounted) return;
-          setRecords(buildStudentRecords(snapshot.students, snapshot.assessments, snapshot.activities));
+          setStudents(snapshot.students);
           setAssessments(snapshot.assessments);
           setActivities(snapshot.activities);
           setBarsVisible(true);
@@ -72,6 +74,42 @@ export default function SchoolView() {
     [reloadKey]
   );
 
+  const versionAssessments = useMemo(
+    function () {
+      return filterAssessmentsByVersion(assessments, surveyVersion);
+    },
+    [assessments, surveyVersion]
+  );
+
+  const records = useMemo(
+    function () {
+      return buildStudentRecords(students, versionAssessments, activities, { version: surveyVersion });
+    },
+    [students, versionAssessments, activities, surveyVersion]
+  );
+
+  const v2UserCount = useMemo(
+    function () {
+      return new Set(
+        filterAssessmentsByVersion(assessments, 2).map(function (r) {
+          return r.user_id;
+        })
+      ).size;
+    },
+    [assessments]
+  );
+
+  const v1UserCount = useMemo(
+    function () {
+      return new Set(
+        filterAssessmentsByVersion(assessments, 1).map(function (r) {
+          return r.user_id;
+        })
+      ).size;
+    },
+    [assessments]
+  );
+
   const assessedRecords = useMemo(
     function () {
       return records.filter(function (item) {
@@ -83,9 +121,9 @@ export default function SchoolView() {
 
   const dimensionAverages = useMemo(
     function () {
-      return computeDimensionAverages(records);
+      return computeDimensionAverages(records, { version: surveyVersion });
     },
-    [records]
+    [records, surveyVersion]
   );
   const hasDimensionData = dimensionAverages.some(function (item) {
     return item.avg !== null;
@@ -116,9 +154,9 @@ export default function SchoolView() {
   );
   const weekly = useMemo(
     function () {
-      return buildWeeklyAssessments(assessments, 4);
+      return buildWeeklyAssessments(versionAssessments, 4);
     },
-    [assessments]
+    [versionAssessments]
   );
   const topicHeat = useMemo(
     function () {
@@ -165,6 +203,7 @@ export default function SchoolView() {
         .join("、");
       const summary = dimensionSummary;
       const prompt = `你是一位高校思政教育数据分析专家。请根据以下真实统计生成简洁的决策建议（200字以内，直接给结论和建议，不要编造数据）：
+当前量表版本：V${surveyVersion}（${surveyVersion === 2 ? "24题 1-5分均值" : "16题 2-8分总分"}）
 八维画像均值：${dimensionText}
 学生总数：${records.length}人，完成测评：${assessedRecords.length}人，累计互动：${totalActivities}次
 优势维度：${
@@ -197,7 +236,7 @@ export default function SchoolView() {
 
   function handleExport() {
     const date = new Date().toLocaleDateString("zh-CN").replace(/\//g, "-");
-    downloadTextFile(`学生名单数据_${date}.csv`, buildRosterCsv(records), "text/csv;charset=utf-8");
+    downloadTextFile(`学生名单数据_V${surveyVersion}_${date}.csv`, buildRosterCsv(records), "text/csv;charset=utf-8");
   }
 
   if (loading) {
@@ -260,9 +299,54 @@ export default function SchoolView() {
         </div>
         <div>
           <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>学校思政教学数据看板</div>
-          <div style={{ fontSize: 12, color: gray1, marginTop: 2 }}>装备工程学院 · 数据读取自数据库</div>
+          <div style={{ fontSize: 12, color: gray1, marginTop: 2 }}>
+            装备工程学院 · 当前统计 V{surveyVersion} 量表（V1、V2 分开统计）
+          </div>
         </div>
-        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 8 }}>
+        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <div
+            style={{
+              display: "inline-flex",
+              background: "rgba(15,23,42,0.85)",
+              border: "1px solid rgba(148,163,184,0.35)",
+              borderRadius: 9,
+              padding: 2,
+              gap: 2,
+            }}
+          >
+            {[
+              { v: 2, label: `V2 量表（${v2UserCount}）` },
+              { v: 1, label: `V1 旧版（${v1UserCount}）` },
+            ].map(function (tab) {
+              const active = surveyVersion === tab.v;
+              return (
+                <button
+                  key={tab.v}
+                  type="button"
+                  data-testid={`version-tab-${tab.v}`}
+                  onClick={function () {
+                    if (surveyVersion !== tab.v) {
+                      setSurveyVersion(tab.v);
+                      setAiText("");
+                      setAiError("");
+                    }
+                  }}
+                  style={{
+                    padding: "5px 10px",
+                    borderRadius: 7,
+                    fontSize: 12,
+                    fontWeight: active ? 700 : 600,
+                    background: active ? "rgba(34,211,238,0.2)" : "transparent",
+                    border: "none",
+                    color: active ? cyan : gray2,
+                    cursor: "pointer",
+                  }}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
           <button
             onClick={function () {
               setReloadKey(function (key) {
@@ -340,6 +424,9 @@ export default function SchoolView() {
               dimensionSummary={dimensionSummary}
               hasDimensionData={hasDimensionData}
               barsVisible={barsVisible}
+              maxScore={surveyVersion === 2 ? 5 : 8}
+              highThreshold={surveyVersion === 2 ? 4 : 6.5}
+              midThreshold={surveyVersion === 2 ? 3 : 5}
             />
 
             <div style={{ marginBottom: 20 }}>
@@ -376,8 +463,8 @@ export default function SchoolView() {
                   padding: "16px 18px",
                 }}
               >
-                {assessments.length === 0 ? (
-                  <EmptyState text="暂无测评提交记录。" />
+                {versionAssessments.length === 0 ? (
+                  <EmptyState text="当前量表版本暂无测评提交记录。" />
                 ) : (
                   <WeeklyBars weekly={weekly} visible={barsVisible} />
                 )}

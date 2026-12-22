@@ -1,8 +1,8 @@
 // 兵工铸魂·智绘易学AI思政教学应用软件 V1.0
 // 学生端：测评写入数据库，画像、历史记录与案例进度全部来自本人真实数据。
 import { useEffect, useMemo, useState } from "react";
-import { CASES, DIMS, TYPES, cyan, dark0, gray3, lv, purple, qs, red, toLevel } from "../constants.js";
-import { buildProfileFromAssessment } from "../api/analytics.js";
+import { CASES, DIMS, SURVEY_VERSION, cyan, dark0, gray3, purple, red } from "../constants.js";
+import { buildProfileFromAssessment, computeProfileV2 } from "../api/analytics.js";
 import { requestAi } from "../api/ai.js";
 import { fetchMyActivities, fetchMyAssessments, recordActivity, saveAssessment } from "../api/studentData.js";
 import CaseStudyView from "../components/CaseStudyView.jsx";
@@ -13,55 +13,6 @@ import HistoryModal from "../components/student/HistoryModal.jsx";
 import SurveyView from "../components/SurveyView.jsx";
 
 const DAILY_KEY = "bgzh_dailyq_date";
-
-function computeProfile(answers) {
-  const raw = {};
-  const lvls = {};
-  DIMS.forEach(function (dim) {
-    raw[dim] = 0;
-  });
-  qs.forEach(function (question) {
-    raw[question.dim] += answers[question.id] || 0;
-  });
-  DIMS.forEach(function (dim) {
-    lvls[dim] = toLevel(raw[dim]);
-  });
-
-  const userVector = DIMS.map(function (dim) {
-    return lv(lvls[dim]);
-  });
-  const candidates = Object.values(TYPES)
-    .filter(function (type) {
-      return type.pattern;
-    })
-    .map(function (type) {
-      const pattern = type.pattern.split("").map(lv);
-      let distance = 0;
-      let exact = 0;
-      for (let index = 0; index < DIMS.length; index += 1) {
-        const difference = Math.abs(userVector[index] - pattern[index]);
-        distance += difference;
-        if (difference === 0) exact += 1;
-      }
-      return { ...type, distance, exact, similarity: Math.max(0, Math.round((1 - distance / 16) * 100)) };
-    })
-    .sort(function (a, b) {
-      return a.distance !== b.distance ? a.distance - b.distance : b.exact - a.exact;
-    });
-
-  const best = candidates[0];
-  const guideQ1 = answers.guide_gate_q1 ?? null;
-  const needsGuide = guideQ1 === 3;
-  const guideQ2 = needsGuide ? (answers.guide_gate_q2 ?? null) : null;
-  const guide = { q1: guideQ1, q2: guideQ2 };
-  if (needsGuide) {
-    return { raw, lvls, best, final: TYPES.GUIDE, matchInfo: "系统已生成引导建议", guide };
-  }
-  if (best.similarity < 55) {
-    return { raw, lvls, best, final: TYPES.GROW, matchInfo: "", guide };
-  }
-  return { raw, lvls, best, final: best, matchInfo: "", guide };
-}
 
 function LoadingView({ error, onRetry }) {
   return (
@@ -222,12 +173,17 @@ export default function StudentView({ user }) {
     }
   }
 
-  async function handleSurveyComplete(answers) {
-    const computed = computeProfile(answers);
+  async function handleSurveyComplete(answers, meta = {}) {
+    const computed = computeProfileV2(answers);
     let saved;
     try {
       saved = await saveAssessment(user.id, computed.raw, computed.lvls, computed.final.code, computed.matchInfo, {
+        version: SURVEY_VERSION,
         guide: computed.guide,
+        answers: computed.itemAnswers,
+        attentionPass: computed.attentionPass,
+        durationSec: typeof meta.durationSec === "number" ? meta.durationSec : null,
+        consentResearch: Boolean(meta.consentResearch),
       });
     } catch {
       throw new Error("测评保存失败，请检查网络后重试");

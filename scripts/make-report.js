@@ -120,16 +120,19 @@ function buildScopeSection(records, authMap, staffCounts) {
   ].join("\n");
 }
 
-function buildAssessmentSection(records) {
+function buildVersionAssessmentBlock(studentProfiles, studentAssessments, studentActivities, version) {
+  const records = buildStudentRecords(studentProfiles, studentAssessments, studentActivities, { version });
   const assessed = records.filter(function (record) {
     return record.profile;
   });
+  const label = version === 2 ? "V2 量表（24 题 · 1-5 分均值）" : "V1 旧版量表（16 题 · 2-8 分总分）";
+  const digits = version === 2 ? 2 : 1;
   if (assessed.length === 0) {
-    return "暂无测评数据。";
+    return [`### ${label}（已测评 0 人）`, "", "当前版本暂无测评数据。"].join("\n");
   }
-  const averages = computeDimensionAverages(records);
+  const averages = computeDimensionAverages(records, { version });
   const dimensionRows = averages.map(function (item) {
-    return [dimMeta[item.dim].name, item.avg === null ? "暂无" : item.avg.toFixed(1)];
+    return [dimMeta[item.dim].name, item.avg === null ? "暂无" : item.avg.toFixed(digits)];
   });
   const distribution = buildTypeDistribution(records);
   const distributionRows = distribution.map(function (item) {
@@ -139,33 +142,43 @@ function buildAssessmentSection(records) {
   const topText = ranking.hasData
     ? ranking.top
         .map(function (item) {
-          return `${item.name}（${item.avg.toFixed(1)}）`;
+          return `${item.name}（${item.avg.toFixed(digits)}）`;
         })
         .join("、")
     : "暂无";
   const weakText = ranking.hasData
     ? ranking.weak
         .map(function (item) {
-          return `${item.name}（${item.avg.toFixed(1)}）`;
+          return `${item.name}（${item.avg.toFixed(digits)}）`;
         })
         .join("、")
     : "暂无";
 
   return [
-    "以下平均分按每位学生最近一次测评计算，分数取值范围为 1-10。",
+    `### ${label}（已测评 ${assessed.length} 人）`,
     "",
-    "### 八维平均分",
+    "#### 八维平均分",
     "",
     table(["维度", "平均分"], dimensionRows),
     "",
-    "### 画像类型分布",
+    "#### 画像类型分布",
     "",
-    distribution.length ? table(["画像类型", "人数", "占已测评人数"], distributionRows) : "暂无画像分布数据。",
+    distribution.length ? table(["画像类型", "人数", "占本版本已测评人数"], distributionRows) : "暂无画像分布数据。",
     "",
-    "### 优势与薄弱维度",
+    "#### 优势与薄弱维度",
     "",
     `- 平均分最高的三个维度：${topText}`,
     `- 平均分最低的三个维度：${weakText}`,
+  ].join("\n");
+}
+
+function buildAssessmentSection(studentProfiles, studentAssessments, studentActivities) {
+  return [
+    "V1（16 题，维度分 2-8）与 V2（24 题，维度分 1-5 均值）按版本分开统计，互不混算。",
+    "",
+    buildVersionAssessmentBlock(studentProfiles, studentAssessments, studentActivities, 2),
+    "",
+    buildVersionAssessmentBlock(studentProfiles, studentAssessments, studentActivities, 1),
     "",
     `维度代码：${DIMS.map(function (dim) {
       return `${dim}（${dimMeta[dim].name}）`;
@@ -262,7 +275,7 @@ async function main() {
     "",
     "## 三、测评结果",
     "",
-    buildAssessmentSection(records),
+    buildAssessmentSection(studentProfiles, studentAssessments, studentActivities),
     "",
     "## 四、学习行为",
     "",

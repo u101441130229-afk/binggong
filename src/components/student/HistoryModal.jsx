@@ -1,7 +1,7 @@
 // 兵工铸魂·智绘易学AI思政教学应用软件 V1.0
 // 历史测评弹窗：按时间倒序展示本人测评记录与高低维度标签。
 import { DIMS, TYPES, dark1, dimMeta, gray1, gray3, green, red, text1 } from "../../constants.js";
-import { formatDateTime, sanitizeMatchInfo } from "../../api/analytics.js";
+import { formatDateTime, getAssessmentVersion, sanitizeMatchInfo } from "../../api/analytics.js";
 
 export default function HistoryModal({ assessments, onSelect, onClose }) {
   return (
@@ -59,6 +59,7 @@ export default function HistoryModal({ assessments, onSelect, onClose }) {
             const type = TYPES[assessment.profile_type] || TYPES.GROW;
             const scores = assessment.scores || {};
             const levels = scores.lvls || {};
+            const ver = getAssessmentVersion(assessment);
             return (
               <div
                 key={assessment.id}
@@ -92,7 +93,9 @@ export default function HistoryModal({ assessments, onSelect, onClose }) {
                     兵
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 15, fontWeight: 700, color: text1 }}>{type.cn}</div>
+                    <div style={{ fontSize: 15, fontWeight: 700, color: text1 }}>
+                      {type.cn} · V{ver}
+                    </div>
                     <div style={{ fontSize: 12, color: gray1, marginTop: 2 }}>
                       {formatDateTime(assessment.created_at)}
                       {sanitizeMatchInfo(scores.matchInfo) ? ` · ${sanitizeMatchInfo(scores.matchInfo)}` : ""}

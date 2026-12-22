@@ -18,8 +18,9 @@ dist-ssr
 !.env.example
 private/
 
-# 含学生个人信息的导出文件，仅在本机生成
+# 含学生个人信息或研究导出文件，仅在本机生成
 report/名单数据.csv
+report/匿名研究数据.csv
 
 # Editor directories and files
 .vscode/*

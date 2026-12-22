@@ -132,7 +132,10 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
                 flexWrap: "wrap",
               }}
             >
-              {student.profile.matchInfo ? <span>{student.profile.matchInfo}</span> : <span />}
+              <span>
+                {student.profile.matchInfo ? `${student.profile.matchInfo} · ` : ""}
+                量表版本：V{student.profile.version || 1}（{student.profile.version === 2 ? "1-5 分均值" : "2-8 分"}）
+              </span>
               <span>最近测评：{formatDateTime(student.profile.createdAt)}</span>
             </div>
           </>

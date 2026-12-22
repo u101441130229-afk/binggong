@@ -110,7 +110,9 @@ export default function ProfileResultView({
         }}
       >
         <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>你的兵工思政画像</div>
-        <div style={{ fontSize: 12, color: gray1, marginTop: 2 }}>基于 16 题作答 · 8 维成长画像</div>
+        <div style={{ fontSize: 12, color: gray1, marginTop: 2 }}>
+          {profile.version === 2 ? "基于 24 题作答 · 8 维成长画像（1-5 分均值）" : "基于 16 题作答 · 8 维成长画像（V1 量表）"}
+        </div>
       </div>
 
       <div style={{ maxWidth: 780, margin: "0 auto", padding: "20px 16px" }}>

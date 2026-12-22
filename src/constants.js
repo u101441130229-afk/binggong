@@ -77,28 +77,53 @@ export const DIM_EXP = {
   },
 };
 
-// ====================== 16题问卷 ======================
+// ====================== 24题问卷（V2 · 5级量表） ======================
+export const SURVEY_VERSION = 2;
+
 export const qs = [
-  { id: "q1", dim: "PA", text: "刷到国防科技新闻或武器装备报道，你会多看两眼，还是直接划走？" },
-  { id: "q2", dim: "PA", text: "学专业课时，你有没有过「这东西真能造出来、真能用上」的那种感觉？" },
-  { id: "q3", dim: "MP", text: "我认同「科技自立自强」对国家安全具有不可替代的战略意义。" },
-  { id: "q4", dim: "MP", text: "如果国家需要，我愿意在关键技术攻关上投入个人精力，哪怕过程艰难。" },
-  { id: "q5", dim: "VS", text: "你刷到一条「颠覆认知」的兵工史反转内容，第一反应是什么？" },
-  { id: "q6", dim: "VS", text: "我对兵工精神和国防价值有自己稳定的判断，不容易被网上各种声音轻易带偏。" },
-  { id: "q7", dim: "CC", text: "我相信一个工程项目的成败，最终取决于整个团队的协同，而不是某个人的单打独斗。" },
-  { id: "q8", dim: "CC", text: "团队项目里，你更倾向于主动承担协调、沟通的角色，还是专注埋头做好自己那部分？" },
-  { id: "q9", dim: "CT", text: "老师课上抛出一个有争议的问题，你会想开口说说自己的看法吗？" },
-  { id: "q10", dim: "CT", text: "遇到不确定的观点或信息，我倾向于主动查证，或找同学老师一起讨论弄清楚。" },
-  { id: "q11", dim: "SC", text: "我相信，凭自己的专业能力，将来能在国防或工程领域做出真正有用的事。" },
-  { id: "q12", dim: "SC", text: "想象五年后你刚参加完一个重要项目——你觉得那时的自己，能扛得住技术上的硬仗吗？" },
-  { id: "q13", dim: "CD", text: "如果有人问你「为什么读这个专业」，你现在能给出一个让自己觉得站得住脚的答案吗？" },
-  { id: "q14", dim: "CD", text: "毕业去向这件事，我已经有了一个方向，哪怕还不完整，但心里有底。" },
-  { id: "q15", dim: "IR", text: "你能叫出名字的校内思政讲座、学习平台或支持渠道，大概有几个？" },
-  { id: "q16", dim: "IR", text: "如果对国防政策或兵工精神有疑问，你知道可以去哪里找到靠谱的答案吗？" },
+  // PA 专业认同度
+  { id: "q1", dim: "PA", text: "看到与本专业相关的国防科技进展时，我会主动了解细节" },
+  { id: "q2", dim: "PA", text: "我觉得所学专业知识有实际价值" },
+  { id: "q3", dim: "PA", text: "如果重新选择，我仍愿意学这个专业" },
+  // MP 使命感知度
+  { id: "q4", dim: "MP", text: "我认为科技自立自强对国家安全有重要意义" },
+  { id: "q5", dim: "MP", text: "我能说清所学专业与国防建设的联系" },
+  { id: "q6", dim: "MP", text: "如果国家需要，我愿意在艰苦的关键技术岗位投入精力" },
+  // VS 价值定力
+  { id: "q7", dim: "VS", text: "看到质疑兵工英模的网络内容时，我会先核实依据再判断" },
+  { id: "q8", dim: "VS", text: "周围人对国防事业态度冷淡时，我仍能保持自己的判断" },
+  { id: "q9", dim: "VS", text: "面对功利性的说法，我仍认为长期扎根一项事业是值得的" },
+  // CC 集体协同感
+  { id: "q10", dim: "CC", text: "团队任务中，我愿意为整体进度调整自己的安排" },
+  { id: "q11", dim: "CC", text: "我愿意承担不显眼但团队需要的工作" },
+  { id: "q12", dim: "CC", text: "队友遇到困难时，我会主动帮忙" },
+  // CT 思辨开放度
+  { id: "q13", dim: "CT", text: "遇到争议问题，我愿意听取不同观点" },
+  { id: "q14", dim: "CT", text: "对不确定的信息，我会主动查证" },
+  { id: "q15", dim: "CT", text: "课堂或小组讨论中，我愿意说出自己的看法" },
+  // SC 报国信心
+  { id: "q16", dim: "SC", text: "我相信凭专业能力将来能做出对国家有用的事" },
+  { id: "q17", dim: "SC", text: "遇到较难的技术问题，我相信经过努力能解决" },
+  { id: "q18", dim: "SC", text: "即使起点不高，我也相信自己能在国防或工程领域逐步胜任" },
+  // CD 职业方向感
+  { id: "q19", dim: "CD", text: "我有在国防军工领域就业或深造的意向" },
+  { id: "q20", dim: "CD", text: "我了解国防军工领域的岗位及要求" },
+  { id: "q21", dim: "CD", text: "我正在为毕业后的目标做具体准备" },
+  // IR 思政资源感知
+  { id: "q22", dim: "IR", text: "我知道学校有哪些思政学习平台、讲座或实践活动" },
+  { id: "q23", dim: "IR", text: "对国防政策或兵工精神有疑问时，我知道去哪里找可靠答案" },
+  { id: "q24", dim: "IR", text: "过去一学期我使用过学校提供的思政学习资源" },
 ];
 
-export const optLabels = ["完全不符合", "不太符合", "比较符合", "非常符合"];
-export const optValues = [1, 2, 3, 4];
+export const attentionQ = {
+  id: "attention_check",
+  attention: true,
+  text: "本题请选择'不太符合'",
+};
+export const ATTENTION_EXPECTED_VALUE = 2;
+
+export const optLabels = ["完全不符合", "不太符合", "一般", "比较符合", "完全符合"];
+export const optValues = [1, 2, 3, 4, 5];
 
 export const spQ1 = {
   id: "guide_gate_q1",
@@ -453,8 +478,14 @@ export function getTodayQuestion() {
 export function lv(l) {
   return { L: 1, M: 2, H: 3 }[l];
 }
-export function toLevel(s) {
+export function toLevelV1(s) {
   return s <= 4 ? "L" : s <= 6 ? "M" : "H";
+}
+export function toLevelV2(s) {
+  return s < 3 ? "L" : s < 4 ? "M" : "H";
+}
+export function toLevel(s, version = 1) {
+  return Number(version) === 2 ? toLevelV2(s) : toLevelV1(s);
 }
 export function shuffle(a) {
   const r = a.slice();

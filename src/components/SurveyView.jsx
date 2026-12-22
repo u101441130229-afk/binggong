@@ -1,6 +1,6 @@
 // 兵工铸魂·智绘易学AI思政教学应用软件 V1.0
 // 思政成长画像测评：完成全部题目后写入数据库，不提供跳过入口。
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   dark0,
   dark1,
@@ -16,6 +16,7 @@ import {
   text1,
   text2,
   qs,
+  attentionQ,
   optLabels,
   optValues,
   spQ1,
@@ -29,13 +30,18 @@ import XiaoBei from "./XiaoBei.jsx";
 // ============================================================
 export default function SurveyView({ onComplete }) {
   const [shuffled] = useState(function () {
-    const list = shuffle(qs);
+    const list = shuffle([...qs, attentionQ]);
     list.splice(12, 0, spQ1); // 插入第13题位置，更自然
     return list;
   });
   const [answers, setAnswers] = useState({});
+  const [consentResearch, setConsentResearch] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const startedAtRef = useRef(0);
+  useEffect(function () {
+    startedAtRef.current = Date.now();
+  }, []);
 
   function getVisible() {
     const v = shuffled.slice();
@@ -83,8 +89,9 @@ export default function SurveyView({ onComplete }) {
     if (!ok || submitting) return;
     setSubmitError("");
     setSubmitting(true);
+    const durationSec = Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000));
     try {
-      await onComplete(answers);
+      await onComplete(answers, { consentResearch, durationSec });
     } catch (error) {
       setSubmitError(error?.message || "测评保存失败，请检查网络后重试");
       setSubmitting(false);
@@ -143,9 +150,48 @@ export default function SurveyView({ onComplete }) {
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 12, color: cyan, fontWeight: 600, marginBottom: 4 }}>小备说</div>
             <div style={{ fontSize: 14, color: text2, lineHeight: 1.7 }}>
-              欢迎你。请凭第一感觉作答,没有标准答案——你的回答会用来为你匹配最契合的兵工故事。
+              欢迎你。请凭第一感觉作答，没有标准答案——你的回答会用来为你匹配最契合的兵工故事。
             </div>
           </div>
+        </div>
+
+        {/* 知情说明与匿名研究授权 */}
+        <div
+          style={{
+            padding: "12px 16px",
+            background: "rgba(30,41,59,0.65)",
+            border: "1px solid rgba(148,163,184,0.28)",
+            borderRadius: 12,
+            marginBottom: 18,
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+          }}
+        >
+          <div style={{ fontSize: 14, color: text2, lineHeight: 1.65 }}>
+            结果用于学习推荐和教学参考，教师可查看
+          </div>
+          <label
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              fontSize: 14,
+              color: text1,
+              cursor: "pointer",
+              userSelect: "none",
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={consentResearch}
+              onChange={function (event) {
+                setConsentResearch(event.target.checked);
+              }}
+              style={{ width: 16, height: 16, accentColor: "#22d3ee", cursor: "pointer" }}
+            />
+            <span>同意匿名数据用于研究</span>
+          </label>
         </div>
 
         {/* 进度条 — 增强版 */}
@@ -339,7 +385,7 @@ export default function SurveyView({ onComplete }) {
                             {sel && <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#fff" }} />}
                           </div>
                           <div style={{ fontSize: 14, fontWeight: 700, color: sel ? "#60a5fa" : gray3, minWidth: 16 }}>
-                            {["A", "B", "C", "D"][j]}
+                            {["A", "B", "C", "D", "E"][j]}
                           </div>
                           <div style={{ fontSize: 14, color: sel ? text1 : text2 }}>{labels[j]}</div>
                         </div>

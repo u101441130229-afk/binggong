@@ -1,7 +1,19 @@
 // 兵工铸魂·智绘易学AI思政教学应用软件 V1.0
 // 基于数据库记录生成教师端与学校端统计，不保留任何模拟或估算指标。
 
-import { CASES, CASE_ORDER, DIMS, TYPES, dimMeta, toLevel } from "../constants.js";
+import {
+  ATTENTION_EXPECTED_VALUE,
+  CASES,
+  CASE_ORDER,
+  DIMS,
+  TYPES,
+  attentionQ,
+  dimMeta,
+  lv,
+  qs,
+  toLevel,
+  toLevelV2,
+} from "../constants.js";
 
 export const EVENT_LABELS = {
   case_study: "案例学习",
@@ -52,16 +64,97 @@ export function sanitizeMatchInfo(value) {
   return text;
 }
 
-export function buildProfileFromAssessment(row) {
-  const scores = row?.scores || {};
+export function getAssessmentVersion(row) {
+  return Number(row?.scores?.version) === 2 ? 2 : 1;
+}
+
+export function computeProfileV2(answers) {
+  const sums = {};
+  const counts = {};
   const raw = {};
   const lvls = {};
   DIMS.forEach(function (dim) {
-    raw[dim] = Number(scores.raw?.[dim]) || 0;
-    lvls[dim] = scores.lvls?.[dim] || toLevel(raw[dim]);
+    sums[dim] = 0;
+    counts[dim] = 0;
+  });
+  const itemAnswers = {};
+  qs.forEach(function (question) {
+    const val = Number(answers[question.id]) || 0;
+    sums[question.dim] += val;
+    counts[question.dim] += 1;
+    itemAnswers[question.id] = val;
+  });
+  if (answers[attentionQ.id] !== undefined) {
+    itemAnswers[attentionQ.id] = Number(answers[attentionQ.id]);
+  }
+  const attentionPass = Number(answers[attentionQ.id]) === ATTENTION_EXPECTED_VALUE;
+
+  DIMS.forEach(function (dim) {
+    const mean = counts[dim] > 0 ? Math.round((sums[dim] / counts[dim]) * 100) / 100 : 0;
+    raw[dim] = mean;
+    lvls[dim] = toLevelV2(mean);
+  });
+
+  const userVector = DIMS.map(function (dim) {
+    return lv(lvls[dim]);
+  });
+  const candidates = Object.values(TYPES)
+    .filter(function (type) {
+      return type.pattern;
+    })
+    .map(function (type) {
+      const pattern = type.pattern.split("").map(lv);
+      let distance = 0;
+      let exact = 0;
+      for (let index = 0; index < DIMS.length; index += 1) {
+        const difference = Math.abs(userVector[index] - pattern[index]);
+        distance += difference;
+        if (difference === 0) exact += 1;
+      }
+      return { ...type, distance, exact, similarity: Math.max(0, Math.round((1 - distance / 16) * 100)) };
+    })
+    .sort(function (a, b) {
+      return a.distance !== b.distance ? a.distance - b.distance : b.exact - a.exact;
+    });
+
+  const best = candidates[0];
+  const guideQ1 = answers.guide_gate_q1 ?? null;
+  const needsGuide = guideQ1 === 3;
+  const guideQ2 = needsGuide ? (answers.guide_gate_q2 ?? null) : null;
+  const guide = { q1: guideQ1, q2: guideQ2 };
+  if (needsGuide) {
+    return {
+      raw,
+      lvls,
+      best,
+      final: TYPES.GUIDE,
+      matchInfo: "系统已生成引导建议",
+      guide,
+      itemAnswers,
+      attentionPass,
+    };
+  }
+  if (best.similarity < 55) {
+    return { raw, lvls, best, final: TYPES.GROW, matchInfo: "", guide, itemAnswers, attentionPass };
+  }
+  return { raw, lvls, best, final: best, matchInfo: "", guide, itemAnswers, attentionPass };
+}
+
+export function buildProfileFromAssessment(row) {
+  const scores = row?.scores || {};
+  const version = getAssessmentVersion(row);
+  const maxDimScore = version === 2 ? 5 : 8;
+  const raw = {};
+  const lvls = {};
+  DIMS.forEach(function (dim) {
+    const val = Number(scores.raw?.[dim]) || 0;
+    raw[dim] = version === 2 ? Math.round(val * 100) / 100 : val;
+    lvls[dim] = scores.lvls?.[dim] || toLevel(raw[dim], version);
   });
   const care = extractCareInfo(row);
   return {
+    version,
+    maxDimScore,
     raw,
     lvls,
     final: TYPES[row?.profile_type] || TYPES.GROW,
@@ -71,6 +164,9 @@ export function buildProfileFromAssessment(row) {
     isGuide: care.isGuide,
     wantsTalk: care.wantsTalk,
     carePriority: care.carePriority,
+    attentionPass: typeof scores.attentionPass === "boolean" ? scores.attentionPass : null,
+    durationSec: typeof scores.durationSec === "number" ? scores.durationSec : null,
+    consentResearch: Boolean(scores.consentResearch),
   };
 }
 
@@ -85,11 +181,19 @@ export function latestAssessmentByUser(assessments) {
   return map;
 }
 
-export function buildStudentRecords(profiles, assessments, activities) {
-  const latestMap = latestAssessmentByUser(assessments);
+export function filterAssessmentsByVersion(assessments, version) {
+  if (version !== 1 && version !== 2) return assessments;
+  return assessments.filter(function (row) {
+    return getAssessmentVersion(row) === version;
+  });
+}
+
+export function buildStudentRecords(profiles, assessments, activities, options = {}) {
+  const scopedAssessments = filterAssessmentsByVersion(assessments, options.version);
+  const latestMap = latestAssessmentByUser(scopedAssessments);
   return profiles
     .map(function (profile) {
-      const ownAssessments = assessments
+      const ownAssessments = scopedAssessments
         .filter(function (row) {
           return row.user_id === profile.id;
         })
@@ -143,10 +247,16 @@ export function summarizeActivityCounts(activities) {
   return counts;
 }
 
-export function computeDimensionAverages(studentRecords) {
+export function computeDimensionAverages(studentRecords, options = {}) {
+  const targetVersion = options.version;
   const assessed = studentRecords.filter(function (student) {
-    return student.profile;
+    if (!student.profile) return false;
+    if (targetVersion === 1 || targetVersion === 2) {
+      return student.profile.version === targetVersion;
+    }
+    return true;
   });
+  const precision = targetVersion === 2 ? 100 : 10;
   return DIMS.map(function (dim) {
     if (assessed.length === 0) {
       return { dim, name: dimMeta[dim].name, avg: null };
@@ -157,7 +267,7 @@ export function computeDimensionAverages(studentRecords) {
     return {
       dim,
       name: dimMeta[dim].name,
-      avg: Math.round((sum / assessed.length) * 10) / 10,
+      avg: Math.round((sum / assessed.length) * precision) / precision,
     };
   });
 }
@@ -336,7 +446,7 @@ function csvCell(value) {
 }
 
 export function buildRosterCsv(studentRecords) {
-  const header = ["学号", "姓名", "班级", "专业", "是否完成测评", "画像类型", "八维分数", "最近测评时间"];
+  const header = ["学号", "姓名", "班级", "专业", "是否完成测评", "量表版本", "画像类型", "八维分数", "最近测评时间"];
   const lines = [header.map(csvCell).join(",")];
   studentRecords.forEach(function (student) {
     const profile = student.profile;
@@ -352,6 +462,7 @@ export function buildRosterCsv(studentRecords) {
         student.classCode,
         student.major,
         profile ? "是" : "否",
+        profile ? `V${profile.version}` : "暂无",
         profile ? profile.final.cn : "暂无",
         scores,
         profile ? formatDateTime(profile.createdAt) : "暂无",
@@ -359,6 +470,61 @@ export function buildRosterCsv(studentRecords) {
         .map(csvCell)
         .join(",")
     );
+  });
+  return `\uFEFF${lines.join("\r\n")}\r\n`;
+}
+
+export function buildAnonymousResearchCsv(assessments) {
+  const questionIds = qs.map(function (q) {
+    return q.id;
+  });
+  const header = [
+    "anonymous_id",
+    "version",
+    "submitted_at",
+    "duration_sec",
+    "attention_pass",
+    "profile_type",
+    ...questionIds,
+    attentionQ.id,
+    "guide_q1",
+    "guide_q2",
+    ...DIMS,
+  ];
+  const consented = (assessments || [])
+    .filter(function (row) {
+      return getAssessmentVersion(row) === 2 && row?.scores?.consentResearch === true;
+    })
+    .slice()
+    .sort(function (a, b) {
+      return new Date(a.created_at) - new Date(b.created_at);
+    });
+
+  const lines = [header.map(csvCell).join(",")];
+  consented.forEach(function (row, index) {
+    const scores = row.scores || {};
+    const answers = scores.answers || {};
+    const guide = scores.guide || {};
+    const raw = scores.raw || {};
+    const anonId = `R${String(index + 1).padStart(4, "0")}`;
+    const cols = [
+      anonId,
+      2,
+      row.created_at || "",
+      scores.durationSec ?? "",
+      typeof scores.attentionPass === "boolean" ? (scores.attentionPass ? "1" : "0") : "",
+      row.profile_type || "",
+      ...questionIds.map(function (qid) {
+        return answers[qid] ?? "";
+      }),
+      answers[attentionQ.id] ?? "",
+      guide.q1 ?? "",
+      guide.q2 ?? "",
+      ...DIMS.map(function (dim) {
+        return raw[dim] ?? "";
+      }),
+    ];
+    lines.push(cols.map(csvCell).join(","));
   });
   return `\uFEFF${lines.join("\r\n")}\r\n`;
 }
