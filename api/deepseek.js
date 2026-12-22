@@ -5,6 +5,7 @@ import { getAdminClient } from "./_lib/supabaseAdmin.js";
 import { authenticateRequest } from "./_lib/authGuard.js";
 import { validateTextPayload, DEEPSEEK_TEMPERATURE } from "./_lib/validation.js";
 import { checkRateLimit, logAiActivity } from "./_lib/rateLimit.js";
+import { assembleServerMessages } from "./_lib/prompts.js";
 
 const UPSTREAM_URL = "https://api.deepseek.com/chat/completions";
 
@@ -36,6 +37,13 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: payload.error });
   }
 
+  const upstreamMessages = await assembleServerMessages({
+    admin,
+    profile: auth.profile,
+    messages: payload.messages,
+    scene: payload.scene,
+  });
+
   let upstream;
   try {
     upstream = await fetch(UPSTREAM_URL, {
@@ -46,7 +54,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         model,
-        messages: payload.messages,
+        messages: upstreamMessages,
         max_tokens: payload.maxTokens,
         temperature: DEEPSEEK_TEMPERATURE,
         stream: false,

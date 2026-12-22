@@ -6,12 +6,6 @@ import { blobToBase64, compressImage } from "../fileUtils.js";
 import { cyan, dark1, gray2, gray3, text1, yellow } from "../constants.js";
 import XiaoBei from "./XiaoBei.jsx";
 
-const ROLE_CONTEXT = {
-  student: "学生用户",
-  teacher: "教师用户",
-  admin: "学校管理员",
-};
-
 const QUICK_QUESTIONS = ["什么是兵工精神？", "北斗系统是怎么建成的？", "军工专业就业方向有哪些？"];
 
 function aiErrorMessage(error) {
@@ -58,6 +52,7 @@ export default function XiaoBeiFloat({ role }) {
       const compressed = await compressImage(file);
       const base64 = await blobToBase64(compressed);
       const data = await requestAi("/api/kimi-vl", {
+        scene: "chat",
         messages: [
           {
             role: "user",
@@ -106,9 +101,9 @@ export default function XiaoBeiFloat({ role }) {
     setInput("");
     setLoading(true);
     try {
-      const systemPrompt = `你是“小备”，沈阳理工大学装备工程学院的AI思政学习伙伴，专注于兵工文化、国防精神和思政教育。当前用户身份：${ROLE_CONTEXT[role] || "学生用户"}。用温暖简洁的语气回应，回复控制在120字以内。`;
       const data = await requestAi("/api/deepseek", {
-        messages: [{ role: "system", content: systemPrompt }, ...history, { role: "user", content }],
+        scene: "chat",
+        messages: [...history, { role: "user", content }],
         max_tokens: 250,
       });
       const reply = data.choices?.[0]?.message?.content || "小备暂时离线，请稍后再试。";

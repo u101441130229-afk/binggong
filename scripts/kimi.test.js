@@ -135,7 +135,8 @@ test("Kimi receives image, fixed credentials/model and bounded completion tokens
   assert.equal(calls[0].body.temperature, undefined);
   assert.equal(calls[0].body.thinking, undefined);
   assert.equal(calls[0].body.max_tokens, undefined);
-  assert.equal(calls[0].body.messages[0].content[0].image_url.url, image);
+  assert.equal(calls[0].body.messages[0].role, "system");
+  assert.equal(calls[0].body.messages[1].content[0].image_url.url, image);
   assert.equal(res.body.choices[0].message.content, "图片识别成功");
   assert.deepEqual(logs, [{ user_id: "student-1", event_type: "ai_qwen", success: true }]);
 });

@@ -5,6 +5,7 @@ import { getAdminClient } from "./_lib/supabaseAdmin.js";
 import { authenticateRequest } from "./_lib/authGuard.js";
 import { validateVisionPayload } from "./_lib/validation.js";
 import { checkRateLimit, logAiActivity } from "./_lib/rateLimit.js";
+import { assembleServerMessages } from "./_lib/prompts.js";
 
 // ai_qwen is a legacy database identifier retained for existing CHECK constraints and history.
 // The provider is exclusively Kimi; no Alibaba API or key is used.
@@ -60,6 +61,13 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: payload.error });
   }
 
+  const upstreamMessages = await assembleServerMessages({
+    admin,
+    profile: auth.profile,
+    messages: payload.messages,
+    scene: payload.scene,
+  });
+
   let upstream;
   try {
     upstream = await fetch(UPSTREAM_URL, {
@@ -70,7 +78,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         model,
-        messages: payload.messages,
+        messages: upstreamMessages,
         // K3 always reasons and rejects the K2-only temperature/thinking fields.
         max_completion_tokens: MAX_COMPLETION_TOKENS,
         reasoning_effort: "low",

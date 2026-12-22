@@ -2,6 +2,7 @@
 // 请求体白名单校验与限额，模型、温度、输出长度均不由前端决定。
 
 const ALLOWED_ROLES = new Set(["system", "user", "assistant"]);
+const ALLOWED_SCENES = new Set(["chat", "analysis"]);
 const MAX_MESSAGES = 30;
 const MAX_TEXT_CHARS = 8000;
 const MAX_OUTPUT_TOKENS = 600;
@@ -9,6 +10,12 @@ const MAX_VISION_BYTES = 6 * 1024 * 1024;
 const IMAGE_DATA_URL = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=\s]+$/;
 
 export const DEEPSEEK_TEMPERATURE = 0.7;
+
+function parseScene(rawScene) {
+  if (rawScene === undefined || rawScene === null) return "analysis";
+  if (typeof rawScene === "string" && ALLOWED_SCENES.has(rawScene)) return rawScene;
+  return null;
+}
 
 function clampMaxTokens(value, fallback) {
   const parsed = Number(value);
@@ -50,23 +57,28 @@ function normalizeTextMessages(messages) {
     } else {
       return null;
     }
+    // 丢弃客户端传来的所有 system 消息，系统提示词仅由服务端拼装。
+    if (message.role === "system") continue;
     normalized.push({ role: message.role, content });
   }
   return normalized;
 }
 
 export function validateTextPayload(body) {
+  const scene = parseScene(body?.scene);
+  if (!scene) return { ok: false, error: "invalid_scene" };
   const messages = body?.messages;
   if (!Array.isArray(messages) || messages.length === 0 || messages.length > MAX_MESSAGES) {
     return { ok: false, error: "invalid_messages" };
   }
   const normalized = normalizeTextMessages(messages);
-  if (!normalized) return { ok: false, error: "invalid_messages" };
+  if (!normalized || normalized.length === 0) return { ok: false, error: "invalid_messages" };
   if (textLength(normalized) > MAX_TEXT_CHARS) {
     return { ok: false, error: "payload_too_large" };
   }
   return {
     ok: true,
+    scene,
     messages: normalized,
     maxTokens: clampMaxTokens(body.max_tokens, 300),
   };
@@ -76,6 +88,8 @@ export function validateVisionPayload(body) {
   if (Buffer.byteLength(JSON.stringify(body || {}), "utf8") > MAX_VISION_BYTES) {
     return { ok: false, error: "payload_too_large" };
   }
+  const scene = parseScene(body?.scene);
+  if (!scene) return { ok: false, error: "invalid_scene" };
   const messages = body?.messages;
   if (!Array.isArray(messages) || messages.length === 0 || messages.length > MAX_MESSAGES) {
     return { ok: false, error: "invalid_messages" };
@@ -85,6 +99,12 @@ export function validateVisionPayload(body) {
   for (const message of messages) {
     if (!message || !ALLOWED_ROLES.has(message.role)) {
       return { ok: false, error: "invalid_messages" };
+    }
+    if (message.role === "system") {
+      if (typeof message.content !== "string" && !Array.isArray(message.content)) {
+        return { ok: false, error: "invalid_messages" };
+      }
+      continue;
     }
     if (!Array.isArray(message.content)) {
       return { ok: false, error: "invalid_messages" };
@@ -108,11 +128,15 @@ export function validateVisionPayload(body) {
     normalized.push({ role: message.role, content: parts });
   }
 
+  if (normalized.length === 0) {
+    return { ok: false, error: "invalid_messages" };
+  }
   if (textLength(normalized) > MAX_TEXT_CHARS) {
     return { ok: false, error: "payload_too_large" };
   }
   return {
     ok: true,
+    scene,
     messages: normalized,
     maxTokens: clampMaxTokens(body.max_tokens, 300),
   };
