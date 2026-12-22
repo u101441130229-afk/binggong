@@ -79,11 +79,11 @@ export default function QuestionBlock({ index, question, caseId }) {
           setExpanded(!expanded);
         }}
       >
-        <span style={{ color: submitted ? green : cyan, fontWeight: 700, flexShrink: 0, fontSize: 13 }}>
+        <span style={{ color: submitted ? green : cyan, fontWeight: 700, flexShrink: 0, fontSize: 14 }}>
           Q{index + 1}
         </span>
-        <span style={{ fontSize: 13, lineHeight: 1.75, color: submitted ? text2 : gray3, flex: 1 }}>{question}</span>
-        <span style={{ color: gray2, fontSize: 11, flexShrink: 0, marginTop: 2 }}>
+        <span style={{ fontSize: 14, lineHeight: 1.75, color: submitted ? text2 : gray3, flex: 1 }}>{question}</span>
+        <span style={{ color: gray2, fontSize: 12, flexShrink: 0, marginTop: 2 }}>
           {submitted ? "✓" : expanded ? "▲" : "▼"}
         </span>
       </div>
@@ -105,7 +105,7 @@ export default function QuestionBlock({ index, question, caseId }) {
                   background: "rgba(15,23,42,0.8)",
                   border: "1px solid rgba(51,65,85,0.4)",
                   color: text1,
-                  fontSize: 12,
+                  fontSize: 14,
                   resize: "none",
                   outline: "none",
                   boxSizing: "border-box",
@@ -119,9 +119,9 @@ export default function QuestionBlock({ index, question, caseId }) {
                   marginTop: 6,
                   padding: "7px 16px",
                   borderRadius: 8,
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: 700,
-                  background: input.trim() ? "linear-gradient(135deg,#3b82f6,#06b6d4)" : "rgba(51,65,85,0.4)",
+                  background: input.trim() ? "linear-gradient(135deg,#1d4ed8,#0e7490)" : "rgba(30,41,59,0.7)",
                   border: "none",
                   color: input.trim() ? "#fff" : gray2,
                   cursor: input.trim() ? "pointer" : "not-allowed",
@@ -138,7 +138,7 @@ export default function QuestionBlock({ index, question, caseId }) {
                   background: "rgba(59,130,246,0.08)",
                   border: "1px solid rgba(59,130,246,0.15)",
                   borderRadius: 8,
-                  fontSize: 12,
+                  fontSize: 14,
                   color: text2,
                   lineHeight: 1.65,
                   marginBottom: 8,
@@ -158,7 +158,7 @@ export default function QuestionBlock({ index, question, caseId }) {
                       background: "rgba(6,182,212,0.06)",
                       border: "1px solid rgba(6,182,212,0.15)",
                       borderRadius: "4px 8px 8px 8px",
-                      fontSize: 12,
+                      fontSize: 14,
                       color: text1,
                       lineHeight: 1.7,
                     }}

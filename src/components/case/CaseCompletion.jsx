@@ -20,7 +20,7 @@ export default function CaseCompletion({ caseId, onSwitchCase, onBack, onRetake 
         <div style={{ fontSize: 16, fontWeight: 800, color: green, marginBottom: 6 }}>
           《{currentCase.title}》学习完成！
         </div>
-        <div style={{ fontSize: 13, color: text2, lineHeight: 1.75, marginBottom: 14 }}>
+        <div style={{ fontSize: 14, color: text2, lineHeight: 1.75, marginBottom: 14 }}>
           本次学习已计入你的学习行为记录，可在教师端参与学习情况统计。
         </div>
         <div
@@ -37,7 +37,7 @@ export default function CaseCompletion({ caseId, onSwitchCase, onBack, onRetake 
               <span
                 key={index}
                 style={{
-                  fontSize: 11,
+                  fontSize: 12,
                   padding: "3px 10px",
                   background: "rgba(34,197,94,0.1)",
                   border: "1px solid rgba(34,197,94,0.2)",
@@ -66,12 +66,12 @@ export default function CaseCompletion({ caseId, onSwitchCase, onBack, onRetake 
                   textAlign: "left",
                 }}
               >
-                <div style={{ fontSize: 11, color: yellow, fontWeight: 600, marginBottom: 6 }}>
+                <div style={{ fontSize: 12, color: yellow, fontWeight: 600, marginBottom: 6 }}>
                   🔗 思政关联 · 共同精神内核
                 </div>
                 <div
                   style={{
-                    fontSize: 11,
+                    fontSize: 12,
                     color: yellow,
                     fontWeight: 700,
                     marginBottom: 6,
@@ -83,7 +83,7 @@ export default function CaseCompletion({ caseId, onSwitchCase, onBack, onRetake 
                 >
                   “{link.theme}”
                 </div>
-                <div style={{ fontSize: 12, color: text2, lineHeight: 1.7, marginBottom: 10 }}>{link.bridge}</div>
+                <div style={{ fontSize: 14, color: text2, lineHeight: 1.7, marginBottom: 10 }}>{link.bridge}</div>
                 <div
                   onClick={function () {
                     onSwitchCase(link.to);
@@ -100,10 +100,10 @@ export default function CaseCompletion({ caseId, onSwitchCase, onBack, onRetake 
                   }}
                 >
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 11, color: gray3 }}>下一个推荐</div>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: yellow }}>{nextCase.title}</div>
+                    <div style={{ fontSize: 12, color: gray3 }}>下一个推荐</div>
+                    <div style={{ fontSize: 14, fontWeight: 700, color: yellow }}>{nextCase.title}</div>
                   </div>
-                  <div style={{ fontSize: 12, color: yellow }}>→</div>
+                  <div style={{ fontSize: 14, color: yellow }}>→</div>
                 </div>
               </div>
             );
@@ -119,8 +119,8 @@ export default function CaseCompletion({ caseId, onSwitchCase, onBack, onRetake 
             textAlign: "left",
           }}
         >
-          <div style={{ fontSize: 11, color: cyan, fontWeight: 600, marginBottom: 4 }}>💬 想继续聊？</div>
-          <div style={{ fontSize: 12, color: text2, lineHeight: 1.65 }}>
+          <div style={{ fontSize: 12, color: cyan, fontWeight: 600, marginBottom: 4 }}>💬 想继续聊？</div>
+          <div style={{ fontSize: 14, color: text2, lineHeight: 1.65 }}>
             返回后点击页面右下角的小备，可以和它继续聊这个故事。
           </div>
         </div>
@@ -131,10 +131,10 @@ export default function CaseCompletion({ caseId, onSwitchCase, onBack, onRetake 
               flex: 1,
               padding: "11px",
               borderRadius: 10,
-              background: "rgba(6,182,212,0.15)",
-              border: "1px solid rgba(6,182,212,0.3)",
+              background: "rgba(34,211,238,0.15)",
+              border: "1px solid rgba(34,211,238,0.35)",
               color: cyan,
-              fontSize: 13,
+              fontSize: 14,
               cursor: "pointer",
               fontWeight: 700,
             }}
@@ -149,10 +149,10 @@ export default function CaseCompletion({ caseId, onSwitchCase, onBack, onRetake 
             style={{
               padding: "11px 16px",
               borderRadius: 10,
-              background: "rgba(139,92,246,0.1)",
-              border: "1px solid rgba(139,92,246,0.2)",
-              color: "#a855f7",
-              fontSize: 13,
+              background: "rgba(192,132,252,0.12)",
+              border: "1px solid rgba(192,132,252,0.28)",
+              color: "#c084fc",
+              fontSize: 14,
               cursor: "pointer",
               fontWeight: 700,
             }}

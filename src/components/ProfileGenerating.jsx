@@ -9,7 +9,7 @@ import XiaoBei from "./XiaoBei.jsx";
 // ============================================================
 export default function ProfileGenerating({ onDone }) {
   const [step, setStep] = useState(0);
-  const steps = ["采集维度数据…", "计算画像模式匹配…", "生成个性化推荐…", "画像已生成 ✓"];
+  const steps = ["采集维度数据…", "分析八维成长特征…", "生成个性化推荐…", "画像已生成 ✓"];
   const onDoneRef = useRef(onDone);
 
   useEffect(
@@ -64,7 +64,7 @@ export default function ProfileGenerating({ onDone }) {
         >
           正在生成你的兵工思政画像
         </div>
-        <div style={{ fontSize: 13, color: cyan, animation: "pulse 1s ease-in-out infinite" }}>{steps[step]}</div>
+        <div style={{ fontSize: 14, color: cyan, animation: "pulse 1s ease-in-out infinite" }}>{steps[step]}</div>
       </div>
       <div style={{ display: "flex", gap: 8 }}>
         {[0, 1, 2, 3].map((i) => (

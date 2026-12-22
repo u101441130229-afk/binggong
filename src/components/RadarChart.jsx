@@ -2,21 +2,21 @@
 // 八维雷达图：点击维度可查看该维度的通俗解释。
 
 import { useState } from "react";
-import { green, yellow, red, dark1, gray2, text2, DIMS, dimMeta, DIM_EXP } from "../constants.js";
+import { green, yellow, red, cyan, dark1, gray2, text1, text2, DIMS, dimMeta, DIM_EXP } from "../constants.js";
 
 // ====================== 雷达图组件 ======================
-export default function RadarChart({ lvls, size }) {
-  const s = size || 260;
-  const VB = s * 1.3;
-  const cx = VB / 2,
-    cy = VB / 2;
-  const r = s * 0.38;
+export default function RadarChart({ lvls }) {
+  const vbWidth = 320;
+  const vbHeight = 274;
+  const cx = vbWidth / 2;
+  const cy = vbHeight / 2;
+  const r = 74;
   const dims = DIMS;
   const n = dims.length;
   const angleStep = (Math.PI * 2) / n;
   const [activeDim, setActiveDim] = useState(null);
 
-  const vals = dims.map((d) => ({ L: 0.25, M: 0.58, H: 0.92 })[lvls[d]] || 0.5);
+  const vals = dims.map((d) => ({ L: 0.28, M: 0.6, H: 0.92 })[lvls[d]] || 0.5);
   function pt(i, ratio) {
     const a = -Math.PI / 2 + i * angleStep;
     return { x: cx + r * ratio * Math.cos(a), y: cy + r * ratio * Math.sin(a) };
@@ -44,28 +44,34 @@ export default function RadarChart({ lvls, size }) {
   return (
     <div style={{ position: "relative" }}>
       <svg
-        width={s}
-        height={s}
-        viewBox={`0 0 ${VB} ${VB}`}
-        style={{ animation: "radarGrow 0.9s cubic-bezier(0.34,1.2,0.64,1) both", display: "block", margin: "0 auto" }}
+        width={vbWidth}
+        height={vbHeight}
+        viewBox={`0 0 ${vbWidth} ${vbHeight}`}
+        style={{
+          animation: "radarGrow 0.9s cubic-bezier(0.34,1.2,0.64,1) both",
+          display: "block",
+          margin: "0 auto",
+          maxWidth: "100%",
+          height: "auto",
+        }}
       >
         {grids.map((d, i) => (
-          <path key={i} d={d} fill="none" stroke="rgba(100,116,139,0.25)" strokeWidth="1" />
+          <path key={i} d={d} fill="none" stroke="rgba(148,163,184,0.25)" strokeWidth="1" />
         ))}
         {axes.map((d, i) => (
-          <path key={i} d={d} stroke="rgba(100,116,139,0.2)" strokeWidth="1" />
+          <path key={i} d={d} stroke="rgba(148,163,184,0.2)" strokeWidth="1" />
         ))}
         <path
           d={dataPath}
-          fill="rgba(6,182,212,0.18)"
-          stroke="#06b6d4"
+          fill="rgba(34,211,238,0.18)"
+          stroke={cyan}
           strokeWidth="2"
           strokeLinejoin="round"
           style={{ animation: "radarBreathe 4s ease-in-out infinite", transformOrigin: `${cx}px ${cy}px` }}
         />
         {vals.map((v, i) => {
           const p = pt(i, v);
-          const c = v >= 0.85 ? "#22c55e" : v >= 0.5 ? "#eab308" : "#ef4444";
+          const c = v >= 0.85 ? green : v >= 0.5 ? yellow : red;
           return <circle key={i} cx={p.x} cy={p.y} r="4" fill={c} stroke="#0a0f1a" strokeWidth="1.5" />;
         })}
         {dims.map((d, i) => {
@@ -73,7 +79,7 @@ export default function RadarChart({ lvls, size }) {
           const isLeft = p.x < cx - 4;
           const isRight = p.x > cx + 4;
           const anchor = isLeft ? "end" : isRight ? "start" : "middle";
-          const lvlColor = lvls[d] === "H" ? "#22c55e" : lvls[d] === "M" ? "#eab308" : "#ef4444";
+          const lvlColor = lvls[d] === "H" ? green : lvls[d] === "M" ? yellow : red;
           const isActive = activeDim === d;
           return (
             <g
@@ -83,11 +89,11 @@ export default function RadarChart({ lvls, size }) {
                 setActiveDim(isActive ? null : d);
               }}
             >
-              <circle cx={p.x} cy={p.y - 2} r="14" fill={isActive ? lvlColor + "22" : "transparent"} />
-              <text x={p.x} y={p.y - 4} textAnchor={anchor} fontSize="10" fontWeight="700" fill={lvlColor}>
+              <circle cx={p.x} cy={p.y} r="15" fill={isActive ? lvlColor + "22" : "transparent"} />
+              <text x={p.x} y={p.y - 3} textAnchor={anchor} fontSize="13" fontWeight="700" fill={lvlColor}>
                 {d}
               </text>
-              <text x={p.x} y={p.y + 9} textAnchor={anchor} fontSize="9" fill={isActive ? "#e2e8f0" : "#94a3b8"}>
+              <text x={p.x} y={p.y + 13} textAnchor={anchor} fontSize="12.5" fill={isActive ? text1 : text2}>
                 {dimMeta[d].name}
               </text>
             </g>
@@ -107,17 +113,17 @@ export default function RadarChart({ lvls, size }) {
                 left: "50%",
                 transform: "translate(-50%,-50%)",
                 zIndex: 10,
-                width: Math.min(s * 0.75, 200),
+                width: 230,
                 background: dark1,
                 border: "1px solid " + lvlColor + "55",
                 borderRadius: 12,
                 padding: "14px 16px",
-                boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
+                boxShadow: "0 8px 24px rgba(0,0,0,0.6)",
                 animation: "fadeIn 0.2s ease both",
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                <div style={{ fontSize: 13, fontWeight: 800, color: lvlColor }}>
+                <div style={{ fontSize: 14, fontWeight: 800, color: lvlColor }}>
                   {activeDim} · {dimMeta[activeDim].name}
                 </div>
                 <button
@@ -139,7 +145,7 @@ export default function RadarChart({ lvls, size }) {
               </div>
               <div
                 style={{
-                  fontSize: 11,
+                  fontSize: 12,
                   color: lvlColor,
                   fontWeight: 600,
                   marginBottom: 6,
@@ -151,7 +157,7 @@ export default function RadarChart({ lvls, size }) {
               >
                 当前水平：{lvlText}
               </div>
-              <div style={{ fontSize: 12, color: text2, lineHeight: 1.7, marginTop: 6 }}>{DIM_EXP[activeDim][lvl]}</div>
+              <div style={{ fontSize: 14, color: text2, lineHeight: 1.7, marginTop: 6 }}>{DIM_EXP[activeDim][lvl]}</div>
             </div>
           );
         })()}

@@ -1,7 +1,7 @@
 // 兵工铸魂·智绘易学AI思政教学应用软件 V1.0
 // 学生端：测评写入数据库，画像、历史记录与案例进度全部来自本人真实数据。
 import { useEffect, useMemo, useState } from "react";
-import { CASES, DIMS, TYPES, dark0, gray3, lv, qs, red, toLevel } from "../constants.js";
+import { CASES, DIMS, TYPES, cyan, dark0, gray3, lv, purple, qs, red, toLevel } from "../constants.js";
 import { buildProfileFromAssessment } from "../api/analytics.js";
 import { requestAi } from "../api/ai.js";
 import { fetchMyActivities, fetchMyAssessments, recordActivity, saveAssessment } from "../api/studentData.js";
@@ -58,9 +58,9 @@ function computeProfile(answers) {
     return { raw, lvls, best, final: TYPES.GUIDE, matchInfo: "系统已生成引导建议", guide };
   }
   if (best.similarity < 55) {
-    return { raw, lvls, best, final: TYPES.GROW, matchInfo: `当前最高匹配 ${best.similarity}% · 系统归为成长进行时型`, guide };
+    return { raw, lvls, best, final: TYPES.GROW, matchInfo: "", guide };
   }
-  return { raw, lvls, best, final: best, matchInfo: `匹配度 ${best.similarity}% · 命中 ${best.exact}/8 维`, guide };
+  return { raw, lvls, best, final: best, matchInfo: "", guide };
 }
 
 function LoadingView({ error, onRetry }) {
@@ -91,17 +91,17 @@ function LoadingView({ error, onRetry }) {
           }}
         />
       )}
-      <div style={{ fontSize: 12, lineHeight: 1.7 }}>{error || "正在读取你的学习数据…"}</div>
+      <div style={{ fontSize: 14, lineHeight: 1.7 }}>{error || "正在读取你的学习数据…"}</div>
       {error && (
         <button
           onClick={onRetry}
           style={{
             padding: "9px 20px",
             borderRadius: 10,
-            border: "1px solid rgba(6,182,212,0.3)",
-            background: "rgba(6,182,212,0.1)",
-            color: "#06b6d4",
-            fontSize: 12,
+            border: "1px solid rgba(34,211,238,0.35)",
+            background: "rgba(34,211,238,0.12)",
+            color: cyan,
+            fontSize: 13,
             fontWeight: 600,
             cursor: "pointer",
           }}
@@ -137,12 +137,16 @@ export default function StudentView({ user }) {
           setActivities(activityRows);
           setSelectedAssessmentId(assessmentRows[0]?.id || null);
           setStage(assessmentRows.length > 0 ? "profile" : "survey");
-          try {
-            const seen = localStorage.getItem(DAILY_KEY);
-            const today = new Date().toLocaleDateString("zh-CN");
-            if (seen !== today) setShowDailyQuestion(true);
-          } catch {
-            setShowDailyQuestion(true);
+          if (assessmentRows.length > 0) {
+            try {
+              const seen = localStorage.getItem(DAILY_KEY);
+              const today = new Date().toLocaleDateString("zh-CN");
+              if (seen !== today) setShowDailyQuestion(true);
+            } catch {
+              setShowDailyQuestion(true);
+            }
+          } else {
+            setShowDailyQuestion(false);
           }
         })
         .catch(function (error) {
@@ -201,7 +205,6 @@ export default function StudentView({ user }) {
       });
       const prompt = `你是“小备”，沈阳理工大学装备工程学院的AI思政学习伙伴。请根据以下学生画像数据，生成一段温暖、个性化的画像解读（150字以内，第二人称“你”，结合兵工精神，不要分点列表）：
 画像类型：${computed.final.cn}（${computed.final.code}）
-${computed.matchInfo}
 较高维度：${highDims.length > 0 ? highDims.join("、") : "暂无突出维度"}
 需关注维度：${lowDims.length > 0 ? lowDims.join("、") : "各维度较均衡"}
 各维度得分：${DIMS.map(function (dim) {
@@ -339,32 +342,34 @@ ${computed.matchInfo}
     <div style={{ position: "relative", minHeight: "100%" }}>
       {content}
 
-      {assessments.length > 1 && stage !== "study" && !showDailyQuestion && (
+      {assessments.length > 1 && stage !== "study" && stage !== "survey" && !showDailyQuestion && (
         <button
           onClick={function () {
             setShowHistory(true);
           }}
           style={{
             position: "fixed",
-            bottom: 108,
-            right: 24,
+            bottom: 66,
+            right: 12,
             zIndex: 100,
-            padding: "9px 14px",
-            borderRadius: 12,
-            fontSize: 11,
+            padding: "7px 12px",
+            borderRadius: 999,
+            fontSize: 12,
             fontWeight: 700,
-            background: "rgba(139,92,246,0.15)",
-            border: "1px solid rgba(139,92,246,0.4)",
-            color: "#a855f7",
+            background: "rgba(15,23,42,0.92)",
+            border: "1px solid rgba(192,132,252,0.45)",
+            color: purple,
             cursor: "pointer",
-            boxShadow: "0 4px 16px rgba(139,92,246,0.2)",
+            boxShadow: "0 4px 16px rgba(0,0,0,0.35)",
           }}
         >
           历史测评（{assessments.length}）
         </button>
       )}
 
-      {showDailyQuestion && <DailyQuestion onClose={closeDailyQuestion} onSubmit={handleDailySubmit} />}
+      {showDailyQuestion && assessments.length > 0 && stage === "profile" && (
+        <DailyQuestion onClose={closeDailyQuestion} onSubmit={handleDailySubmit} />
+      )}
       {showHistory && (
         <HistoryModal
           assessments={assessments}

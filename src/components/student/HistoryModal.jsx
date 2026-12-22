@@ -1,7 +1,7 @@
 // 兵工铸魂·智绘易学AI思政教学应用软件 V1.0
 // 历史测评弹窗：按时间倒序展示本人测评记录与高低维度标签。
-import { DIMS, TYPES, dark1, gray1, gray3, green, red, text1 } from "../../constants.js";
-import { formatDateTime } from "../../api/analytics.js";
+import { DIMS, TYPES, dark1, dimMeta, gray1, gray3, green, red, text1 } from "../../constants.js";
+import { formatDateTime, sanitizeMatchInfo } from "../../api/analytics.js";
 
 export default function HistoryModal({ assessments, onSelect, onClose }) {
   return (
@@ -44,8 +44,8 @@ export default function HistoryModal({ assessments, onSelect, onClose }) {
           }}
         >
           <div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: text1 }}>历史测评记录</div>
-            <div style={{ fontSize: 11, color: gray1, marginTop: 2 }}>共 {assessments.length} 次测评</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: text1 }}>历史测评记录</div>
+            <div style={{ fontSize: 12, color: gray1, marginTop: 2 }}>共 {assessments.length} 次测评</div>
           </div>
           <button
             onClick={onClose}
@@ -84,7 +84,7 @@ export default function HistoryModal({ assessments, onSelect, onClose }) {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      fontSize: 11,
+                       fontSize: 13,
                       fontWeight: 800,
                       color: type.color,
                     }}
@@ -92,19 +92,20 @@ export default function HistoryModal({ assessments, onSelect, onClose }) {
                     兵
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 14, fontWeight: 700, color: text1 }}>{type.cn}</div>
-                    <div style={{ fontSize: 11, color: gray1, marginTop: 2 }}>
-                      {formatDateTime(assessment.created_at)} · {scores.matchInfo || type.code}
+                    <div style={{ fontSize: 15, fontWeight: 700, color: text1 }}>{type.cn}</div>
+                    <div style={{ fontSize: 12, color: gray1, marginTop: 2 }}>
+                      {formatDateTime(assessment.created_at)}
+                      {sanitizeMatchInfo(scores.matchInfo) ? ` · ${sanitizeMatchInfo(scores.matchInfo)}` : ""}
                     </div>
                   </div>
                   {index === 0 && (
                     <div
                       style={{
-                        fontSize: 10,
+                        fontSize: 12,
                         color: green,
                         padding: "3px 8px",
-                        background: "rgba(34,197,94,0.1)",
-                        border: "1px solid rgba(34,197,94,0.3)",
+                        background: "rgba(34,197,94,0.12)",
+                        border: "1px solid rgba(74,222,128,0.35)",
                         borderRadius: 999,
                         whiteSpace: "nowrap",
                       }}
@@ -112,7 +113,7 @@ export default function HistoryModal({ assessments, onSelect, onClose }) {
                       最新
                     </div>
                   )}
-                  <div style={{ fontSize: 12, color: type.color }}>查看 →</div>
+                  <div style={{ fontSize: 13, color: type.color }}>查看 →</div>
                 </div>
                 <div style={{ marginTop: 8, display: "flex", gap: 6, flexWrap: "wrap" }}>
                   {DIMS.filter(function (dim) {
@@ -124,7 +125,7 @@ export default function HistoryModal({ assessments, onSelect, onClose }) {
                         <span
                           key={dim}
                           style={{
-                            fontSize: 10,
+                            fontSize: 12,
                             padding: "2px 8px",
                             background: "rgba(34,197,94,0.1)",
                             border: "1px solid rgba(34,197,94,0.2)",
@@ -132,7 +133,7 @@ export default function HistoryModal({ assessments, onSelect, onClose }) {
                             borderRadius: 999,
                           }}
                         >
-                          ↑{dim}
+                          ↑{dimMeta[dim].name}
                         </span>
                       );
                     })}
@@ -145,15 +146,15 @@ export default function HistoryModal({ assessments, onSelect, onClose }) {
                         <span
                           key={dim}
                           style={{
-                            fontSize: 10,
+                            fontSize: 12,
                             padding: "2px 8px",
-                            background: "rgba(239,68,68,0.08)",
-                            border: "1px solid rgba(239,68,68,0.2)",
+                            background: "rgba(248,113,113,0.08)",
+                            border: "1px solid rgba(248,113,113,0.2)",
                             color: red,
                             borderRadius: 999,
                           }}
                         >
-                          ↓{dim}
+                          ↓{dimMeta[dim].name}
                         </span>
                       );
                     })}
@@ -169,7 +170,7 @@ export default function HistoryModal({ assessments, onSelect, onClose }) {
               width: "100%",
               padding: "11px",
               borderRadius: 10,
-              fontSize: 13,
+              fontSize: 14,
               background: "transparent",
               border: "1px solid rgba(51,65,85,0.4)",
               color: gray3,

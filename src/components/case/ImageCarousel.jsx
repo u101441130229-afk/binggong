@@ -104,7 +104,7 @@ export default function ImageCarousel({ images, title }) {
         <div
           style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}
         >
-          <div style={{ fontSize: 11, color: gray2, animation: "pulse 1s infinite" }}>图片加载中…</div>
+          <div style={{ fontSize: 12, color: gray2, animation: "pulse 1s infinite" }}>图片加载中…</div>
         </div>
       )}
       <div
@@ -207,9 +207,9 @@ export default function ImageCarousel({ images, title }) {
               position: "absolute",
               top: 10,
               right: 12,
-              fontSize: 10,
-              color: "rgba(255,255,255,0.7)",
-              background: "rgba(0,0,0,0.45)",
+              fontSize: 12,
+              color: "rgba(255,255,255,0.88)",
+              background: "rgba(10,15,26,0.68)",
               padding: "2px 8px",
               borderRadius: 999,
               zIndex: 2,

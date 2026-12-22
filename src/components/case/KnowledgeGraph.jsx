@@ -251,8 +251,8 @@ export default function KnowledgeGraph({ caseId, onClose }) {
           }}
         >
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: cyan }}>🕸 知识图谱 · {currentCase.title}</div>
-            <div style={{ fontSize: 10, color: gray2, marginTop: 2 }}>案例 → 人物 → 精神内核 → 思政维度</div>
+            <div style={{ fontSize: 14, fontWeight: 700, color: cyan }}>🕸 知识图谱 · {currentCase.title}</div>
+            <div style={{ fontSize: 12, color: gray2, marginTop: 2 }}>案例 → 人物 → 精神内核 → 思政维度</div>
           </div>
           <button
             onClick={onClose}
@@ -313,7 +313,7 @@ export default function KnowledgeGraph({ caseId, onClose }) {
                     style={{ transition: "all 0.2s" }}
                   />
                   {!isCenter && (
-                    <text x={node.x} y={node.y - radius - 4} textAnchor="middle" fontSize="8" fill={gray3}>
+                    <text x={node.x} y={node.y - radius - 4} textAnchor="middle" fontSize="12" fill={gray3}>
                       {typeLabels[node.type] || ""}
                     </text>
                   )}
@@ -323,7 +323,7 @@ export default function KnowledgeGraph({ caseId, onClose }) {
                         x={node.x}
                         y={node.y + (isCenter ? 0 : -2)}
                         textAnchor="middle"
-                        fontSize={isCenter ? 11 : 9}
+                        fontSize={isCenter ? 13 : 12}
                         fontWeight={isCenter ? 700 : 600}
                         fill={isHovered ? "#fff" : node.color}
                       >
@@ -331,9 +331,9 @@ export default function KnowledgeGraph({ caseId, onClose }) {
                       </text>
                       <text
                         x={node.x}
-                        y={node.y + (isCenter ? 13 : 9)}
+                        y={node.y + (isCenter ? 14 : 11)}
                         textAnchor="middle"
-                        fontSize={isCenter ? 11 : 9}
+                        fontSize={isCenter ? 13 : 12}
                         fontWeight={isCenter ? 700 : 600}
                         fill={isHovered ? "#fff" : node.color}
                       >
@@ -345,7 +345,7 @@ export default function KnowledgeGraph({ caseId, onClose }) {
                       x={node.x}
                       y={node.y + (isCenter ? 5 : 4)}
                       textAnchor="middle"
-                      fontSize={isCenter ? 11 : 9}
+                      fontSize={isCenter ? 13 : 12}
                       fontWeight={isCenter ? 700 : 600}
                       fill={isHovered ? "#fff" : node.color}
                     >
@@ -359,22 +359,22 @@ export default function KnowledgeGraph({ caseId, onClose }) {
         </div>
         <div style={{ padding: "10px 18px 16px", borderTop: "1px solid rgba(51,65,85,0.3)", minHeight: 44 }}>
           {hoveredNode ? (
-            <div style={{ fontSize: 12, color: text2, animation: "fadeIn 0.2s ease both" }}>
+            <div style={{ fontSize: 13, color: text2, animation: "fadeIn 0.2s ease both" }}>
               <span style={{ color: nodeMap[hoveredNode]?.color, fontWeight: 700 }}>{nodeMap[hoveredNode]?.label}</span>
               {nodeMap[hoveredNode]?.type && <span style={{ color: gray3 }}> · {nodeMap[hoveredNode].type}</span>}
             </div>
           ) : (
-            <div style={{ fontSize: 11, color: gray2 }}>点击节点查看详情 · 点击空白关闭</div>
+            <div style={{ fontSize: 12, color: gray2 }}>点击节点查看详情 · 点击空白关闭</div>
           )}
           <div style={{ display: "flex", gap: 14, marginTop: 8, flexWrap: "wrap" }}>
             {[
               ["👤 人物", "#38bdf8"],
               ["✦ 精神内核", green],
               ["◈ 思政维度", yellow],
-              ["◉ 核心概念", "#f97316"],
+              ["◉ 核心概念", "#fb923c"],
             ].map(function ([label, color]) {
               return (
-                <span key={label} style={{ fontSize: 10, color }}>
+                <span key={label} style={{ fontSize: 12, color }}>
                   {label}
                 </span>
               );

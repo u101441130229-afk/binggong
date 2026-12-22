@@ -108,7 +108,7 @@ export default function SurveyView({ onComplete }) {
             width: 36,
             height: 36,
             borderRadius: 10,
-            background: "linear-gradient(135deg,#3b82f6,#06b6d4)",
+            background: "linear-gradient(135deg,#1d4ed8,#0e7490)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -121,7 +121,7 @@ export default function SurveyView({ onComplete }) {
         </div>
         <div>
           <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>思政成长画像测评</div>
-          <div style={{ fontSize: 11, color: gray1, marginTop: 2 }}>共 {total} 题 · 用于生成你的兵工思政画像</div>
+          <div style={{ fontSize: 12, color: gray1, marginTop: 2 }}>共 {total} 题 · 用于生成你的兵工思政画像</div>
         </div>
       </div>
 
@@ -141,8 +141,8 @@ export default function SurveyView({ onComplete }) {
         >
           <XiaoBei size={64} speaking={false} />
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 11, color: cyan, fontWeight: 600, marginBottom: 4 }}>小备说</div>
-            <div style={{ fontSize: 13.5, color: text2, lineHeight: 1.7 }}>
+            <div style={{ fontSize: 12, color: cyan, fontWeight: 600, marginBottom: 4 }}>小备说</div>
+            <div style={{ fontSize: 14, color: text2, lineHeight: 1.7 }}>
               欢迎你。请凭第一感觉作答,没有标准答案——你的回答会用来为你匹配最契合的兵工故事。
             </div>
           </div>
@@ -203,7 +203,7 @@ export default function SurveyView({ onComplete }) {
               </div>
             </div>
             <div style={{ fontSize: 12, color: gray1, whiteSpace: "nowrap", minWidth: 40, textAlign: "right" }}>
-              <span style={{ color: done === total && total > 0 ? "#22c55e" : "#06b6d4", fontWeight: 700 }}>
+              <span style={{ color: done === total && total > 0 ? green : cyan, fontWeight: 700 }}>
                 {done}
               </span>
               <span style={{ color: gray2 }}>/{total}</span>
@@ -229,8 +229,8 @@ export default function SurveyView({ onComplete }) {
                   />
                   <div
                     style={{
-                      fontSize: 9,
-                      color: reached ? "#22c55e" : gray2,
+                      fontSize: 12,
+                      color: reached ? green : gray2,
                       transition: "color 0.3s",
                       fontWeight: reached ? 700 : 400,
                     }}
@@ -272,7 +272,7 @@ export default function SurveyView({ onComplete }) {
                     }}
                   >
                     <XiaoBei size={32} speaking={false} />
-                    <div style={{ flex: 1, fontSize: 12, color: yellow, lineHeight: 1.65 }}>
+                    <div style={{ flex: 1, fontSize: 14, color: yellow, lineHeight: 1.65 }}>
                       根据你的回答，小备想多问你一个问题——这会帮助系统为你生成更准确的画像。
                     </div>
                   </div>
@@ -288,20 +288,20 @@ export default function SurveyView({ onComplete }) {
                   <div
                     style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}
                   >
-                    <div style={{ fontSize: 11, color: gray1, fontWeight: 600 }}>第 {i + 1} 题</div>
+                    <div style={{ fontSize: 12, color: gray1, fontWeight: 600 }}>第 {i + 1} 题</div>
                     <div
                       style={{
-                        fontSize: 11,
+                        fontSize: 12,
                         color: q.special ? yellow : gray2,
                         padding: "3px 10px",
-                        background: q.special ? "rgba(234,179,8,0.1)" : "rgba(51,65,85,0.4)",
+                        background: q.special ? "rgba(234,179,8,0.1)" : "rgba(30,41,59,0.7)",
                         borderRadius: 999,
                       }}
                     >
                       {q.special ? "补充题" : "维度已隐藏"}
                     </div>
                   </div>
-                  <div style={{ fontSize: 14.5, lineHeight: 1.7, color: text1, marginBottom: 12 }}>{q.text}</div>
+                  <div style={{ fontSize: 15, lineHeight: 1.7, color: text1, marginBottom: 12 }}>{q.text}</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     {values.map(function (v, j) {
                       const sel = answers[q.id] === v;
@@ -338,10 +338,10 @@ export default function SurveyView({ onComplete }) {
                           >
                             {sel && <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#fff" }} />}
                           </div>
-                          <div style={{ fontWeight: 700, color: sel ? "#60a5fa" : gray3, minWidth: 16 }}>
+                          <div style={{ fontSize: 14, fontWeight: 700, color: sel ? "#60a5fa" : gray3, minWidth: 16 }}>
                             {["A", "B", "C", "D"][j]}
                           </div>
-                          <div style={{ fontSize: 13.5, color: sel ? text1 : text2 }}>{labels[j]}</div>
+                          <div style={{ fontSize: 14, color: sel ? text1 : text2 }}>{labels[j]}</div>
                         </div>
                       );
                     })}
@@ -365,7 +365,7 @@ export default function SurveyView({ onComplete }) {
         >
           <div
             style={{
-              fontSize: 12,
+              fontSize: 13,
               color: submitError ? red : ok ? green : gray1,
               lineHeight: 1.6,
               flex: 1,
@@ -382,7 +382,7 @@ export default function SurveyView({ onComplete }) {
               borderRadius: 10,
               fontSize: 14,
               fontWeight: 700,
-              background: ok && !submitting ? "linear-gradient(135deg,#3b82f6,#06b6d4)" : "rgba(51,65,85,0.4)",
+              background: ok && !submitting ? "linear-gradient(135deg,#1d4ed8,#0e7490)" : "rgba(30,41,59,0.7)",
               border: "none",
               color: ok && !submitting ? "#fff" : gray2,
               cursor: ok && !submitting ? "pointer" : "not-allowed",

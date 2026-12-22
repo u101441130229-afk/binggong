@@ -122,61 +122,40 @@ export default function XiaoBeiFloat({ role }) {
   return (
     <>
       {!open && (
-        <div
+        <button
+          type="button"
+          data-testid="xiaobei-float-btn"
           onClick={function () {
             setOpen(true);
           }}
           style={{
             position: "fixed",
-            bottom: 28,
-            right: 24,
+            bottom: 14,
+            right: 12,
             zIndex: 999,
             display: "flex",
-            flexDirection: "column",
             alignItems: "center",
-            gap: 4,
+            gap: 6,
+            padding: "5px 11px 5px 6px",
+            borderRadius: 999,
+            background: "rgba(15,23,42,0.92)",
+            border: "1px solid rgba(34,211,238,0.45)",
+            boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
             cursor: "pointer",
-            animation: "xb-breathe 3s ease-in-out infinite",
           }}
         >
-          <div style={{ position: "relative" }}>
-            <XiaoBei size={56} speaking={false} />
-            <div
-              style={{
-                position: "absolute",
-                top: -6,
-                right: -6,
-                background: "linear-gradient(135deg,#3b82f6,#06b6d4)",
-                borderRadius: "50%",
-                width: 20,
-                height: 20,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 11,
-                color: "#fff",
-                fontWeight: 700,
-                boxShadow: "0 2px 8px rgba(6,182,212,0.5)",
-              }}
-            >
-              💬
-            </div>
-          </div>
-          <div
+          <XiaoBei size={28} speaking={false} />
+          <span
             style={{
-              fontSize: 10,
+              fontSize: 12,
               color: cyan,
-              fontWeight: 600,
-              background: "rgba(6,182,212,0.12)",
-              border: "1px solid rgba(6,182,212,0.3)",
-              borderRadius: 999,
-              padding: "2px 8px",
+              fontWeight: 700,
               whiteSpace: "nowrap",
             }}
           >
             问小备
-          </div>
-        </div>
+          </span>
+        </button>
       )}
 
       {open && (
@@ -219,8 +198,8 @@ export default function XiaoBeiFloat({ role }) {
             >
               <XiaoBei size={32} speaking={loading || imageLoading} />
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: text1 }}>小备</div>
-                <div style={{ fontSize: 10, color: loading || imageLoading ? yellow : cyan }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: text1 }}>小备</div>
+                <div style={{ fontSize: 12, color: loading || imageLoading ? yellow : cyan }}>
                   {loading ? "思考中…" : imageLoading ? "识别中…" : "● 在线"}
                 </div>
               </div>
@@ -268,8 +247,8 @@ export default function XiaoBeiFloat({ role }) {
                     <div
                       style={{
                         maxWidth: "80%",
-                        padding: "8px 12px",
-                        fontSize: 12.5,
+                        padding: "9px 13px",
+                        fontSize: 14,
                         lineHeight: 1.75,
                         color: text1,
                         borderRadius: isUser ? "12px 4px 12px 12px" : "4px 12px 12px 12px",
@@ -325,11 +304,11 @@ export default function XiaoBeiFloat({ role }) {
                         }}
                         style={{
                           textAlign: "left",
-                          padding: "7px 12px",
+                          padding: "8px 12px",
                           borderRadius: 10,
-                          fontSize: 11,
-                          background: "rgba(6,182,212,0.06)",
-                          border: "1px solid rgba(6,182,212,0.2)",
+                          fontSize: 13,
+                          background: "rgba(34,211,238,0.08)",
+                          border: "1px solid rgba(34,211,238,0.25)",
                           color: cyan,
                           cursor: "pointer",
                         }}
@@ -448,12 +427,12 @@ export default function XiaoBeiFloat({ role }) {
                 style={{
                   padding: "8px 12px",
                   borderRadius: 10,
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: 700,
                   background:
                     loading || imageLoading || !input.trim()
-                      ? "rgba(51,65,85,0.4)"
-                      : "linear-gradient(135deg,#3b82f6,#06b6d4)",
+                      ? "rgba(30,41,59,0.7)"
+                      : "linear-gradient(135deg,#1d4ed8,#0e7490)",
                   border: "none",
                   color: loading || imageLoading || !input.trim() ? gray2 : "#fff",
                   cursor: loading || imageLoading || !input.trim() ? "not-allowed" : "pointer",
@@ -463,7 +442,7 @@ export default function XiaoBeiFloat({ role }) {
               </button>
             </div>
             {isStudent && (
-              <div style={{ padding: "0 14px 10px", fontSize: 10, color: gray3 }}>
+              <div style={{ padding: "0 14px 10px", fontSize: 12, color: gray3 }}>
                 图片仅用于本次识别，不会保存到数据库。
               </div>
             )}

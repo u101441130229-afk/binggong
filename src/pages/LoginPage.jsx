@@ -135,8 +135,8 @@ function InfoModal({ onClose }) {
         >
           <img src="/favicon.png" alt="" style={{ width: 38, height: 38, borderRadius: 10, objectFit: "cover" }} />
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 13, fontWeight: 800, color: text1 }}>{APP_SHORT_NAME}</div>
-            <div style={{ fontSize: 10, color: gray2 }}>{APP_SUBTITLE}</div>
+            <div style={{ fontSize: 14, fontWeight: 800, color: text1 }}>{APP_SHORT_NAME}</div>
+            <div style={{ fontSize: 12, color: gray2 }}>{APP_SUBTITLE}</div>
           </div>
           <button
             onClick={onClose}
@@ -156,8 +156,8 @@ function InfoModal({ onClose }) {
                   borderBottom: index < items.length - 1 ? "1px solid rgba(51,65,85,0.3)" : "none",
                 }}
               >
-                <div style={{ fontSize: 12, fontWeight: 700, color: cyan, marginBottom: 4 }}>{item.title}</div>
-                <div style={{ fontSize: 12, color: text2, lineHeight: 1.75 }}>{item.desc}</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: cyan, marginBottom: 4 }}>{item.title}</div>
+                <div style={{ fontSize: 14, color: text2, lineHeight: 1.75 }}>{item.desc}</div>
               </div>
             );
           })}
@@ -282,8 +282,8 @@ export default function LoginPage({ onLogin }) {
           <div style={{ fontSize: 21, fontWeight: 800, color: text1, letterSpacing: 1.5, lineHeight: 1.5 }}>
             {APP_NAME}
           </div>
-          <div style={{ fontSize: 12, color: gray2, marginTop: 6 }}>{APP_SUBTITLE}</div>
-          <div style={{ fontSize: 10, color: "#334155", marginTop: 4 }}>{APP_VERSION}</div>
+          <div style={{ fontSize: 13, color: gray2, marginTop: 6 }}>{APP_SUBTITLE}</div>
+          <div style={{ fontSize: 12, color: gray2, marginTop: 4 }}>{APP_VERSION}</div>
         </div>
 
         <div
@@ -297,7 +297,7 @@ export default function LoginPage({ onLogin }) {
           }}
         >
           <XiaoBei size={76} speaking={false} />
-          <div style={{ fontSize: 12, color: gray1, fontStyle: "italic" }}>嗨，我是小备，欢迎回来</div>
+          <div style={{ fontSize: 13, color: gray1, fontStyle: "italic" }}>嗨，我是小备，欢迎回来</div>
         </div>
 
         <form
@@ -351,7 +351,7 @@ export default function LoginPage({ onLogin }) {
                 background: "transparent",
                 border: "none",
                 color: gray3,
-                fontSize: 11,
+                fontSize: 12,
                 cursor: "pointer",
               }}
             >
@@ -388,7 +388,7 @@ export default function LoginPage({ onLogin }) {
               fontSize: 14,
               fontWeight: 700,
               letterSpacing: 1,
-              background: loading ? "rgba(51,65,85,0.5)" : "linear-gradient(135deg,#3b82f6,#06b6d4)",
+              background: loading ? "rgba(51,65,85,0.5)" : "linear-gradient(135deg,#1d4ed8,#0e7490)",
               border: "none",
               color: loading ? gray2 : "#fff",
               cursor: loading ? "not-allowed" : "pointer",
@@ -398,7 +398,7 @@ export default function LoginPage({ onLogin }) {
             {loading ? "登录中…" : "登录系统"}
           </button>
 
-          <div style={{ marginTop: 14, fontSize: 11, color: gray1, lineHeight: 1.7, textAlign: "center" }}>
+          <div style={{ marginTop: 14, fontSize: 12, color: gray1, lineHeight: 1.7, textAlign: "center" }}>
             学生初始密码为本人学号，登录后即可开始测评
           </div>
         </form>
@@ -406,8 +406,8 @@ export default function LoginPage({ onLogin }) {
         <div
           style={{
             marginTop: 22,
-            fontSize: 10,
-            color: "#2d3748",
+            fontSize: 12,
+            color: gray2,
             textAlign: "center",
             lineHeight: 1.8,
             animation: "fadeIn 0.4s 0.5s ease both",

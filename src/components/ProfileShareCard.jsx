@@ -54,11 +54,11 @@ export default function ProfileShareCard({ profile, onClose }) {
   );
 
   const angleStep = (Math.PI * 2) / DIMS.length;
-  const centerX = 110;
-  const centerY = 110;
-  const radius = 64;
+  const centerX = 152;
+  const centerY = 128;
+  const radius = 70;
   const values = DIMS.map(function (dim) {
-    return { L: 0.25, M: 0.58, H: 0.92 }[profile.lvls[dim]] || 0.5;
+    return { L: 0.28, M: 0.6, H: 0.92 }[profile.lvls[dim]] || 0.5;
   });
 
   function point(index, ratio) {
@@ -101,12 +101,12 @@ export default function ProfileShareCard({ profile, onClose }) {
     >
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
         <div style={{ fontSize: 18 }}>📸</div>
-        <div style={{ fontSize: 12, color: gray3 }}>截图或长按保存你的专属画像卡片</div>
+        <div style={{ fontSize: 13, color: gray3 }}>截图或长按保存你的专属画像卡片</div>
       </div>
       <div
         style={{
           width: "100%",
-          maxWidth: 340,
+          maxWidth: 348,
           background: "linear-gradient(145deg,#0f172a,#1e293b)",
           borderRadius: 24,
           overflow: "hidden",
@@ -166,11 +166,11 @@ export default function ProfileShareCard({ profile, onClose }) {
                 position: "absolute",
                 top: 8,
                 left: 10,
-                padding: "3px 8px",
+                padding: "3px 10px",
                 borderRadius: 999,
-                background: "rgba(0,0,0,0.55)",
+                background: "rgba(10,15,26,0.75)",
                 border: "1px solid " + type.color + "66",
-                fontSize: 9,
+                fontSize: 12,
                 color: type.color,
                 fontWeight: 700,
               }}
@@ -179,7 +179,7 @@ export default function ProfileShareCard({ profile, onClose }) {
             </div>
           </div>
         )}
-        <div style={{ padding: "16px 22px 14px", borderBottom: "1px solid rgba(51,65,85,0.4)" }}>
+        <div style={{ padding: "16px 20px 14px", borderBottom: "1px solid rgba(51,65,85,0.4)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <div
               style={{
@@ -193,16 +193,16 @@ export default function ProfileShareCard({ profile, onClose }) {
                 justifyContent: "center",
               }}
             >
-              <div style={{ fontSize: 11, fontWeight: 800, color: type.color, letterSpacing: 1 }}>兵</div>
+              <div style={{ fontSize: 14, fontWeight: 800, color: type.color, letterSpacing: 1 }}>兵</div>
             </div>
             <div>
-              <div style={{ fontSize: 10, color: gray2, letterSpacing: 1 }}>兵工铸魂 · 思政成长画像</div>
+              <div style={{ fontSize: 12, color: gray2, letterSpacing: 1 }}>兵工铸魂 · 思政成长画像</div>
               <div style={{ fontSize: 18, fontWeight: 800, color: text1, marginTop: 2 }}>{type.cn}</div>
             </div>
             <div
               style={{
                 marginLeft: "auto",
-                fontSize: 10,
+                fontSize: 12,
                 color: type.color,
                 padding: "4px 10px",
                 background: type.color + "18",
@@ -224,17 +224,17 @@ export default function ProfileShareCard({ profile, onClose }) {
               border: "1px solid rgba(255,255,255,0.06)",
             }}
           >
-            <div style={{ fontSize: 12, color: type.color, fontStyle: "italic", lineHeight: 1.7 }}>
+            <div style={{ fontSize: 14, color: type.color, fontStyle: "italic", lineHeight: 1.7 }}>
               “{typedQuote}
               {!quoteDone && <span style={{ animation: "pulse 0.6s infinite" }}>▍</span>}”
               {quoteDone && aiQuote && (
                 <span
                   style={{
                     marginLeft: 6,
-                    fontSize: 9,
+                    fontSize: 12,
                     color: green,
-                    padding: "1px 5px",
-                    background: "rgba(34,197,94,0.1)",
+                    padding: "1px 6px",
+                    background: "rgba(34,197,94,0.12)",
                     borderRadius: 999,
                     fontStyle: "normal",
                   }}
@@ -245,10 +245,15 @@ export default function ProfileShareCard({ profile, onClose }) {
             </div>
           </div>
         </div>
-        <div style={{ padding: "16px 22px", display: "flex", alignItems: "center", gap: 16 }}>
-          <svg width="180" height="180" viewBox="0 0 220 220" style={{ flexShrink: 0 }}>
+        <div style={{ padding: "14px 20px" }}>
+          <svg
+            width="304"
+            height="256"
+            viewBox="0 0 304 256"
+            style={{ display: "block", margin: "0 auto", maxWidth: "100%", height: "auto" }}
+          >
             {grids.map(function (path, index) {
-              return <path key={index} d={path} fill="none" stroke="rgba(100,116,139,0.2)" strokeWidth="1" />;
+              return <path key={index} d={path} fill="none" stroke="rgba(148,163,184,0.22)" strokeWidth="1" />;
             })}
             {DIMS.map(function (_, index) {
               const item = point(index, 1);
@@ -259,7 +264,7 @@ export default function ProfileShareCard({ profile, onClose }) {
                   y1={centerY}
                   x2={item.x.toFixed(1)}
                   y2={item.y.toFixed(1)}
-                  stroke="rgba(100,116,139,0.15)"
+                  stroke="rgba(148,163,184,0.18)"
                   strokeWidth="1"
                 />
               );
@@ -273,56 +278,42 @@ export default function ProfileShareCard({ profile, onClose }) {
               );
             })}
             {DIMS.map(function (dim, index) {
-              const item = point(index, 1.28);
+              const item = point(index, 1.2);
               const anchor = item.x < centerX - 4 ? "end" : item.x > centerX + 4 ? "start" : "middle";
               const levelColor = profile.lvls[dim] === "H" ? green : profile.lvls[dim] === "M" ? yellow : red;
               return (
                 <g key={dim}>
-                  <text x={item.x} y={item.y - 3} textAnchor={anchor} fontSize="8" fontWeight="700" fill={levelColor}>
+                  <text x={item.x} y={item.y - 2} textAnchor={anchor} fontSize="12" fontWeight="700" fill={levelColor}>
                     {dim}
                   </text>
-                  <text x={item.x} y={item.y + 8} textAnchor={anchor} fontSize="7" fill="#64748b">
+                  <text x={item.x} y={item.y + 12} textAnchor={anchor} fontSize="12" fill={gray3}>
                     {dimMeta[dim].name}
                   </text>
                 </g>
               );
             })}
           </svg>
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 5 }}>
-            {DIMS.map(function (dim) {
-              const level = profile.lvls[dim];
-              const levelColor = level === "H" ? green : level === "M" ? yellow : red;
-              const levelText = level === "H" ? "高" : level === "M" ? "中" : "低";
-              return (
-                <div key={dim} style={{ display: "flex", alignItems: "center", gap: 5 }}>
-                  <div style={{ width: 3, height: 3, borderRadius: "50%", background: levelColor, flexShrink: 0 }} />
-                  <div style={{ fontSize: 9, color: gray3, flex: 1, whiteSpace: "nowrap" }}>{dimMeta[dim].name}</div>
-                  <div style={{ fontSize: 9, color: levelColor, fontWeight: 700 }}>{levelText}</div>
-                </div>
-              );
-            })}
-          </div>
         </div>
         <div
           style={{
-            padding: "12px 22px 18px",
+            padding: "10px 20px 16px",
             borderTop: "1px solid rgba(51,65,85,0.3)",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
           }}
         >
-          <div style={{ fontSize: 9, color: "#334155" }}>沈阳理工大学 · 装备工程学院</div>
-          <div style={{ fontSize: 9, color: "#334155" }}>{today}</div>
+          <div style={{ fontSize: 12, color: gray2 }}>沈阳理工大学 · 装备工程学院</div>
+          <div style={{ fontSize: 12, color: gray2 }}>{today}</div>
         </div>
       </div>
       <button
         onClick={onClose}
         style={{
-          marginTop: 20,
+          marginTop: 18,
           padding: "10px 32px",
           borderRadius: 12,
-          fontSize: 13,
+          fontSize: 14,
           fontWeight: 600,
           background: "rgba(51,65,85,0.5)",
           border: "1px solid rgba(100,116,139,0.3)",

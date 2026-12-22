@@ -45,6 +45,13 @@ export function extractCareInfo(row) {
   return { guide, isGuide, wantsTalk, carePriority };
 }
 
+export function sanitizeMatchInfo(value) {
+  const text = typeof value === "string" ? value.trim() : "";
+  if (!text) return "";
+  if (/匹配|命中/.test(text)) return "";
+  return text;
+}
+
 export function buildProfileFromAssessment(row) {
   const scores = row?.scores || {};
   const raw = {};
@@ -58,7 +65,7 @@ export function buildProfileFromAssessment(row) {
     raw,
     lvls,
     final: TYPES[row?.profile_type] || TYPES.GROW,
-    matchInfo: scores.matchInfo || `测评记录 · ${formatDate(row?.created_at)}`,
+    matchInfo: sanitizeMatchInfo(scores.matchInfo),
     createdAt: row?.created_at || null,
     guide: care.guide,
     isGuide: care.isGuide,

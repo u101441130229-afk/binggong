@@ -72,8 +72,8 @@ export default function DailyQuestion({ onClose, onSubmit }) {
           }}
         >
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 12, color: yellow, fontWeight: 700, letterSpacing: 1 }}>💡 今日一问</div>
-            <div style={{ fontSize: 10, color: gray2, marginTop: 2 }}>每天一个兵工思政问题 · {question.tag}</div>
+            <div style={{ fontSize: 14, color: yellow, fontWeight: 700, letterSpacing: 1 }}>💡 今日一问</div>
+            <div style={{ fontSize: 12, color: gray2, marginTop: 2 }}>每天一个兵工思政问题 · {question.tag}</div>
           </div>
           <button
             onClick={onClose}
@@ -86,10 +86,10 @@ export default function DailyQuestion({ onClose, onSubmit }) {
         <div style={{ padding: "18px 18px 20px" }}>
           {!answered ? (
             <>
-              <div style={{ fontSize: 14.5, color: text1, lineHeight: 1.8, marginBottom: 10, fontWeight: 500 }}>
+              <div style={{ fontSize: 15, color: text1, lineHeight: 1.8, marginBottom: 10, fontWeight: 500 }}>
                 {question.q}
               </div>
-              <div style={{ fontSize: 11, color: gray2, marginBottom: 16, fontStyle: "italic" }}>
+              <div style={{ fontSize: 12, color: gray2, marginBottom: 16, fontStyle: "italic" }}>
                 💭 {question.hint}
               </div>
               <textarea
@@ -126,7 +126,7 @@ export default function DailyQuestion({ onClose, onSubmit }) {
                     border: "1px solid rgba(51,65,85,0.4)",
                     color: gray3,
                     cursor: submitting ? "not-allowed" : "pointer",
-                    fontSize: 13,
+                    fontSize: 14,
                   }}
                 >
                   跳过
@@ -139,11 +139,11 @@ export default function DailyQuestion({ onClose, onSubmit }) {
                     padding: "10px",
                     borderRadius: 10,
                     background:
-                      input.trim() && !submitting ? "linear-gradient(135deg,#eab308,#f59e0b)" : "rgba(51,65,85,0.4)",
+                      input.trim() && !submitting ? "linear-gradient(135deg,#eab308,#f59e0b)" : "rgba(30,41,59,0.7)",
                     border: "none",
                     color: input.trim() && !submitting ? dark1 : gray3,
                     cursor: input.trim() && !submitting ? "pointer" : "not-allowed",
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: 700,
                   }}
                 >
@@ -162,7 +162,7 @@ export default function DailyQuestion({ onClose, onSubmit }) {
                     background: "rgba(6,182,212,0.08)",
                     border: "1px solid rgba(6,182,212,0.2)",
                     borderRadius: "4px 12px 12px 12px",
-                    fontSize: 13,
+                    fontSize: 14,
                     color: text1,
                     lineHeight: 1.75,
                   }}
@@ -177,11 +177,11 @@ export default function DailyQuestion({ onClose, onSubmit }) {
                     width: "100%",
                     padding: "11px",
                     borderRadius: 10,
-                    background: "linear-gradient(135deg,#3b82f6,#06b6d4)",
+                    background: "linear-gradient(135deg,#1d4ed8,#0e7490)",
                     border: "none",
                     color: "#fff",
                     cursor: "pointer",
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: 700,
                     animation: "fadeIn 0.3s ease both",
                   }}

@@ -3,19 +3,21 @@
 // 页面只从这里读取展示数据，业务数据一律来自 Supabase。
 
 // ====================== 颜色常量 ======================
-export const blue = "#3b82f6";
-export const purple = "#a855f7";
-export const yellow = "#eab308";
-export const cyan = "#06b6d4";
-export const green = "#22c55e";
-export const red = "#ef4444";
+export const blue = "#60a5fa";
+export const purple = "#c084fc";
+export const yellow = "#facc15";
+export const cyan = "#22d3ee";
+export const green = "#4ade80";
+export const red = "#f87171";
+export const orange = "#fb923c";
+export const pink = "#f472b6";
 export const dark0 = "#0a0f1a";
 export const dark1 = "#0f172a";
 export const dark2 = "#111827";
 export const dark3 = "#1e293b";
-export const gray1 = "#64748b";
-export const gray2 = "#475569";
-export const gray3 = "#94a3b8";
+export const gray1 = "#a8b8cc";
+export const gray2 = "#94a3b8";
+export const gray3 = "#b6c4d6";
 export const text1 = "#e2e8f0";
 export const text2 = "#cbd5e1";
 
@@ -161,7 +163,7 @@ export const TYPES = {
     intro: "你不是没有潜力,只是还没接上资源。",
     desc: "你的整体状态平稳,但对学校思政资源体系感知较弱。系统将主动为你推送'在资源不足条件下做成事'的案例,同时引导你了解学校可用的支持渠道。",
     pattern: "MMMMMMML",
-    color: blue,
+    color: orange,
   },
   GROW: {
     code: "GROW",
@@ -169,7 +171,7 @@ export const TYPES = {
     intro: "你处在成长中的动态平衡。",
     desc: "你在多个维度上表现均衡,处于可塑性较强、仍在调整与成长的阶段。系统将为你推送'迭代成长'类案例,陪你一起,从一件件大国重器中读懂兵工人的精神。",
     pattern: "MMMMMHMM",
-    color: cyan,
+    color: pink,
   },
   GUIDE: {
     code: "GUIDE",

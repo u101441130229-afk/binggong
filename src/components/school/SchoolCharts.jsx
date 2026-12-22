@@ -10,7 +10,7 @@ export function EmptyState({ text }) {
         padding: "26px 18px",
         textAlign: "center",
         color: gray3,
-        fontSize: 12,
+        fontSize: 14,
         lineHeight: 1.8,
         background: "rgba(15,23,42,0.4)",
         border: "1px dashed rgba(100,116,139,0.35)",
@@ -85,28 +85,28 @@ export function PieChart({ typeData, visible }) {
         })}
         {hoveredSlice ? (
           <>
-            <text x={cx} y={cy - 10} textAnchor="middle" fontSize="13" fontWeight="800" fill={hoveredSlice.color}>
+            <text x={cx} y={cy - 10} textAnchor="middle" fontSize="14" fontWeight="800" fill={hoveredSlice.color}>
               {hoveredSlice.count}人
             </text>
-            <text x={cx} y={cy + 4} textAnchor="middle" fontSize="8" fill={text2}>
+            <text x={cx} y={cy + 6} textAnchor="middle" fontSize="12" fill={text2}>
               {hoveredSlice.cn}
             </text>
-            <text x={cx} y={cy + 16} textAnchor="middle" fontSize="9" fontWeight="700" fill={hoveredSlice.color}>
+            <text x={cx} y={cy + 21} textAnchor="middle" fontSize="12" fontWeight="700" fill={hoveredSlice.color}>
               {hoveredSlice.percent}%
             </text>
           </>
         ) : (
           <>
-            <text x={cx} y={cy - 6} textAnchor="middle" fontSize="18" fontWeight="800" fill={text1}>
+            <text x={cx} y={cy - 4} textAnchor="middle" fontSize="18" fontWeight="800" fill={text1}>
               {total}
             </text>
-            <text x={cx} y={cy + 10} textAnchor="middle" fontSize="8" fill={gray3}>
-              已测评学生
+            <text x={cx} y={cy + 14} textAnchor="middle" fontSize="12" fill={gray3}>
+              已测评
             </text>
           </>
         )}
       </svg>
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 5, minWidth: 140 }}>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 6, minWidth: 160 }}>
         {slices.map(function (slice, index) {
           const active = hovered === index;
           return (
@@ -128,20 +128,20 @@ export function PieChart({ typeData, visible }) {
                 padding: "3px 6px",
                 borderRadius: 6,
                 cursor: "pointer",
-                background: active ? slice.color + "12" : "transparent",
+                background: active ? slice.color + "14" : "transparent",
                 transition: "background 0.15s",
               }}
             >
               <div style={{ width: 10, height: 10, borderRadius: 3, background: slice.color, flexShrink: 0 }} />
-              <div style={{ fontSize: 11, color: active ? text1 : text2, flex: 1 }}>{slice.cn}</div>
-              <div style={{ fontSize: 11, color: slice.color, fontWeight: 700 }}>{slice.count}人</div>
-              <div style={{ fontSize: 10, color: active ? slice.color : gray2, minWidth: 28, textAlign: "right" }}>
+              <div style={{ fontSize: 13, color: active ? text1 : text2, flex: 1 }}>{slice.cn}</div>
+              <div style={{ fontSize: 13, color: slice.color, fontWeight: 700 }}>{slice.count}人</div>
+              <div style={{ fontSize: 12, color: active ? slice.color : gray2, minWidth: 34, textAlign: "right" }}>
                 {slice.percent}%
               </div>
             </div>
           );
         })}
-        <div style={{ fontSize: 10, color: gray2, marginTop: 4, paddingLeft: 6 }}>点击扇形或图例查看详情</div>
+        <div style={{ fontSize: 12, color: gray2, marginTop: 4, paddingLeft: 6 }}>点击扇形或图例查看详情</div>
       </div>
     </div>
   );
@@ -171,7 +171,7 @@ export function WeeklyBars({ weekly, visible }) {
               justifyContent: "flex-end",
             }}
           >
-            <div style={{ fontSize: 11, color: item.count > 0 ? cyan : gray2, fontWeight: 700 }}>{item.count}</div>
+            <div style={{ fontSize: 12, color: item.count > 0 ? cyan : gray2, fontWeight: 700 }}>{item.count}</div>
             <div
               style={{
                 width: "100%",
@@ -183,7 +183,7 @@ export function WeeklyBars({ weekly, visible }) {
                 transition: "height 0.8s cubic-bezier(0.4,0,0.2,1) " + index * 0.08 + "s",
               }}
             />
-            <div style={{ fontSize: 10, color: gray3, whiteSpace: "nowrap" }}>{item.label}</div>
+            <div style={{ fontSize: 12, color: gray3, whiteSpace: "nowrap" }}>{item.label}</div>
           </div>
         );
       })}
@@ -192,112 +192,112 @@ export function WeeklyBars({ weekly, visible }) {
 }
 
 export function ClassTable({ rows }) {
+  const columns = "minmax(68px,1.2fr) 38px 46px 52px minmax(82px,1.3fr)";
   return (
     <div style={{ background: dark2, borderRadius: 14, border: "1px solid rgba(51,65,85,0.4)", overflow: "hidden" }}>
-      <div style={{ overflowX: "auto" }}>
-        <div style={{ minWidth: 520 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: columns,
+          gap: 4,
+          padding: "10px 10px",
+          background: "rgba(30,41,59,0.6)",
+          fontSize: 12,
+          color: gray1,
+          fontWeight: 600,
+          alignItems: "center",
+        }}
+      >
+        <span>班级</span>
+        <span style={{ textAlign: "center" }}>人数</span>
+        <span style={{ textAlign: "center" }}>已测评</span>
+        <span style={{ textAlign: "center" }}>参与率</span>
+        <span style={{ textAlign: "center" }}>主导画像</span>
+      </div>
+      {rows.map(function (row) {
+        return (
           <div
+            key={row.className}
             style={{
               display: "grid",
-              gridTemplateColumns: "2fr 60px 70px 80px 2fr",
-              padding: "10px 18px",
-              background: "rgba(30,41,59,0.6)",
-              fontSize: 11,
-              color: gray1,
-              fontWeight: 600,
+              gridTemplateColumns: columns,
+              gap: 4,
+              padding: "11px 10px",
+              borderTop: "1px solid rgba(51,65,85,0.3)",
+              fontSize: 13,
+              alignItems: "center",
             }}
           >
-            <span>班级</span>
-            <span style={{ textAlign: "center" }}>人数</span>
-            <span style={{ textAlign: "center" }}>已测评</span>
-            <span style={{ textAlign: "center" }}>参与率</span>
-            <span style={{ textAlign: "center" }}>主导画像</span>
-          </div>
-          {rows.map(function (row) {
-            return (
-              <div
-                key={row.className}
+            <span style={{ fontWeight: 600, wordBreak: "break-all" }}>{row.className}</span>
+            <span style={{ textAlign: "center", color: gray3 }}>{row.total}</span>
+            <span style={{ textAlign: "center", color: green }}>{row.assessed}</span>
+            <span style={{ textAlign: "center" }}>
+              <span
                 style={{
-                  display: "grid",
-                  gridTemplateColumns: "2fr 60px 70px 80px 2fr",
-                  padding: "12px 18px",
-                  borderTop: "1px solid rgba(51,65,85,0.3)",
+                  padding: "2px 6px",
+                  borderRadius: 8,
+                  background: row.participation >= 80 ? "rgba(34,197,94,0.12)" : "rgba(234,179,8,0.12)",
+                  color: row.participation >= 80 ? green : yellow,
                   fontSize: 12,
-                  alignItems: "center",
+                  fontWeight: 600,
                 }}
               >
-                <span style={{ fontWeight: 600 }}>{row.className}</span>
-                <span style={{ textAlign: "center", color: gray3 }}>{row.total}</span>
-                <span style={{ textAlign: "center", color: green }}>{row.assessed}</span>
-                <span style={{ textAlign: "center" }}>
-                  <span
-                    style={{
-                      padding: "3px 8px",
-                      borderRadius: 8,
-                      background: row.participation >= 80 ? "rgba(34,197,94,0.1)" : "rgba(234,179,8,0.1)",
-                      color: row.participation >= 80 ? green : yellow,
-                      fontSize: 11,
-                      fontWeight: 600,
-                    }}
-                  >
-                    {row.participation}%
-                  </span>
-                </span>
-                <span style={{ textAlign: "center", color: row.dominant === "暂无" ? gray2 : cyan, fontSize: 11 }}>
-                  {row.dominant}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+                {row.participation}%
+              </span>
+            </span>
+            <span style={{ textAlign: "center", color: row.dominant === "暂无" ? gray2 : cyan, fontSize: 12, fontWeight: 600 }}>
+              {row.dominant}
+            </span>
+          </div>
+        );
+      })}
     </div>
   );
 }
 
 export function MajorTable({ rows }) {
+  const columns = "minmax(110px,2fr) 48px 54px 60px";
   return (
     <div style={{ background: dark2, borderRadius: 14, border: "1px solid rgba(51,65,85,0.4)", overflow: "hidden" }}>
-      <div style={{ overflowX: "auto" }}>
-        <div style={{ minWidth: 420 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: columns,
+          gap: 6,
+          padding: "10px 12px",
+          background: "rgba(30,41,59,0.6)",
+          fontSize: 12,
+          color: gray1,
+          fontWeight: 600,
+          alignItems: "center",
+        }}
+      >
+        <span>专业</span>
+        <span style={{ textAlign: "center" }}>人数</span>
+        <span style={{ textAlign: "center" }}>已测评</span>
+        <span style={{ textAlign: "center" }}>参与率</span>
+      </div>
+      {rows.map(function (row) {
+        return (
           <div
+            key={row.major}
             style={{
               display: "grid",
-              gridTemplateColumns: "2fr 70px 70px 80px",
-              padding: "10px 18px",
-              background: "rgba(30,41,59,0.6)",
-              fontSize: 11,
-              color: gray1,
-              fontWeight: 600,
+              gridTemplateColumns: columns,
+              gap: 6,
+              padding: "11px 12px",
+              borderTop: "1px solid rgba(51,65,85,0.3)",
+              fontSize: 13,
+              alignItems: "center",
             }}
           >
-            <span>专业</span>
-            <span style={{ textAlign: "center" }}>人数</span>
-            <span style={{ textAlign: "center" }}>已测评</span>
-            <span style={{ textAlign: "center" }}>参与率</span>
+            <span style={{ fontWeight: 600 }}>{row.major}</span>
+            <span style={{ textAlign: "center", color: gray3 }}>{row.students}</span>
+            <span style={{ textAlign: "center", color: green }}>{row.assessed}</span>
+            <span style={{ textAlign: "center", color: yellow, fontWeight: 600 }}>{row.participation}%</span>
           </div>
-          {rows.map(function (row) {
-            return (
-              <div
-                key={row.major}
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "2fr 70px 70px 80px",
-                  padding: "12px 18px",
-                  borderTop: "1px solid rgba(51,65,85,0.3)",
-                  fontSize: 12,
-                  alignItems: "center",
-                }}
-              >
-                <span style={{ fontWeight: 600 }}>{row.major}</span>
-                <span style={{ textAlign: "center", color: gray3 }}>{row.students}</span>
-                <span style={{ textAlign: "center", color: green }}>{row.assessed}</span>
-                <span style={{ textAlign: "center", color: yellow, fontWeight: 600 }}>{row.participation}%</span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+        );
+      })}
     </div>
   );
 }

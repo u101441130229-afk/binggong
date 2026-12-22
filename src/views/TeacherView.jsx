@@ -33,7 +33,7 @@ function EmptyState({ text }) {
         padding: "40px 20px",
         textAlign: "center",
         color: gray3,
-        fontSize: 13,
+        fontSize: 14,
         lineHeight: 1.8,
         background: "rgba(15,23,42,0.4)",
         border: "1px dashed rgba(100,116,139,0.35)",
@@ -165,8 +165,7 @@ export default function TeacherView() {
 画像类型：${profile.final.cn}（${profile.final.code}）
 画像描述：${profile.final.desc}
 偏低维度：${lowDims.length > 0 ? lowDims.join("、") : "无"}
-偏高维度：${highDims.length > 0 ? highDims.join("、") : "无"}
-匹配信息：${profile.matchInfo}`;
+偏高维度：${highDims.length > 0 ? highDims.join("、") : "无"}`;
       const data = await requestAi("/api/deepseek", { messages: [{ role: "user", content: prompt }], max_tokens: 300 });
       const advice = data.choices?.[0]?.message?.content?.trim();
       if (!advice) throw new Error("empty");
@@ -212,7 +211,7 @@ export default function TeacherView() {
             animation: "spin 0.8s linear infinite",
           }}
         />
-        <div style={{ fontSize: 12 }}>正在读取学生数据…</div>
+        <div style={{ fontSize: 14 }}>正在读取学生数据…</div>
       </div>
     );
   }
@@ -235,7 +234,7 @@ export default function TeacherView() {
             width: 36,
             height: 36,
             borderRadius: 10,
-            background: "linear-gradient(135deg,#8b5cf6,#a855f7)",
+            background: "linear-gradient(135deg,#6d28d9,#7e22ce)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -248,7 +247,7 @@ export default function TeacherView() {
         </div>
         <div>
           <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>教师数据面板</div>
-          <div style={{ fontSize: 11, color: gray1, marginTop: 2 }}>
+          <div style={{ fontSize: 12, color: gray1, marginTop: 2 }}>
             学生 {records.length} 人 · 已完成测评 {assessedCount} 人 · 数据来自数据库
           </div>
         </div>
@@ -260,12 +259,12 @@ export default function TeacherView() {
               });
             }}
             style={{
-              padding: "5px 12px",
+              padding: "6px 12px",
               borderRadius: 8,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 600,
-              background: "rgba(139,92,246,0.15)",
-              border: "1px solid rgba(139,92,246,0.3)",
+              background: "rgba(192,132,252,0.15)",
+              border: "1px solid rgba(192,132,252,0.35)",
               color: purple,
               cursor: "pointer",
             }}
@@ -276,9 +275,9 @@ export default function TeacherView() {
             onClick={handleExport}
             disabled={filteredRecords.length === 0}
             style={{
-              padding: "5px 12px",
+              padding: "6px 12px",
               borderRadius: 8,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 600,
               background: "rgba(34,197,94,0.12)",
               border: "1px solid rgba(34,197,94,0.3)",
@@ -294,7 +293,7 @@ export default function TeacherView() {
 
       <div style={{ maxWidth: 780, margin: "0 auto", padding: "20px 16px" }}>
         {loadError ? (
-          <div style={{ padding: 24, textAlign: "center", color: red, fontSize: 13, lineHeight: 1.8 }}>
+          <div style={{ padding: 24, textAlign: "center", color: red, fontSize: 14, lineHeight: 1.8 }}>
             {loadError}
             <div style={{ marginTop: 12 }}>
               <button
@@ -308,10 +307,10 @@ export default function TeacherView() {
                 style={{
                   padding: "8px 18px",
                   borderRadius: 10,
-                  border: "1px solid rgba(239,68,68,0.3)",
-                  background: "rgba(239,68,68,0.08)",
+                  border: "1px solid rgba(248,113,113,0.35)",
+                  background: "rgba(248,113,113,0.1)",
                   color: red,
-                  fontSize: 12,
+                  fontSize: 13,
                   cursor: "pointer",
                 }}
               >
@@ -337,7 +336,7 @@ export default function TeacherView() {
                   background: "rgba(15,23,42,0.8)",
                   border: "1px solid rgba(51,65,85,0.5)",
                   color: text1,
-                  fontSize: 13,
+                  fontSize: 14,
                   outline: "none",
                 }}
               />
@@ -352,7 +351,7 @@ export default function TeacherView() {
                   background: "rgba(15,23,42,0.8)",
                   border: "1px solid rgba(51,65,85,0.5)",
                   color: text1,
-                  fontSize: 12,
+                  fontSize: 13,
                   outline: "none",
                 }}
               >
@@ -376,7 +375,7 @@ export default function TeacherView() {
                   background: "rgba(15,23,42,0.8)",
                   border: "1px solid rgba(51,65,85,0.5)",
                   color: text1,
-                  fontSize: 12,
+                  fontSize: 13,
                   outline: "none",
                 }}
               >
@@ -418,7 +417,7 @@ export default function TeacherView() {
                 );
               })}
             </div>
-            <div style={{ fontSize: 11, color: gray2, marginBottom: 8 }}>
+            <div style={{ fontSize: 12, color: gray2, marginBottom: 8 }}>
               共 {records.length} 名学生，当前筛选出 {filteredRecords.length} 名
             </div>
 
@@ -449,69 +448,70 @@ export default function TeacherView() {
                           setSelectedId(student.id);
                           setAdviceError("");
                         }}
-                        style={{
-                          textAlign: "left",
-                          padding: "9px 11px",
-                          borderRadius: 10,
-                          background: active ? "rgba(139,92,246,0.2)" : "rgba(30,41,59,0.6)",
-                          border: "1px solid " + (active ? "rgba(139,92,246,0.5)" : "rgba(51,65,85,0.4)"),
-                          color: active ? purple : gray3,
-                          cursor: "pointer",
-                          transition: "all 0.2s",
-                        }}
-                      >
-                        <div
                           style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 4,
-                            fontSize: 12,
-                            fontWeight: 700,
-                            whiteSpace: "nowrap",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
+                            textAlign: "left",
+                            padding: "10px 12px",
+                            borderRadius: 10,
+                            background: active ? "rgba(139,92,246,0.22)" : "rgba(30,41,59,0.7)",
+                            border: "1px solid " + (active ? "rgba(192,132,252,0.55)" : "rgba(51,65,85,0.45)"),
+                            color: active ? text1 : gray3,
+                            cursor: "pointer",
+                            transition: "all 0.2s",
                           }}
                         >
-                          <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{student.name}</span>
-                        </div>
-                        {(student.wantsTalk || student.isGuide) && (
-                          <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 4 }}>
-                            {student.wantsTalk && (
-                              <span
-                                style={{
-                                  fontSize: 12,
-                                  fontWeight: 700,
-                                  padding: "1px 6px",
-                                  borderRadius: 6,
-                                  background: "rgba(234,179,8,0.18)",
-                                  border: "1px solid rgba(250,204,21,0.45)",
-                                  color: "#facc15",
-                                }}
-                              >
-                                希望约谈
-                              </span>
-                            )}
-                            {student.isGuide && (
-                              <span
-                                style={{
-                                  fontSize: 12,
-                                  fontWeight: 700,
-                                  padding: "1px 6px",
-                                  borderRadius: 6,
-                                  background: "rgba(248,113,113,0.16)",
-                                  border: "1px solid rgba(248,113,113,0.45)",
-                                  color: "#f87171",
-                                }}
-                              >
-                                重点引导型
-                              </span>
-                            )}
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 4,
+                              fontSize: 14,
+                              fontWeight: 700,
+                              color: active ? purple : text1,
+                              whiteSpace: "nowrap",
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                            }}
+                          >
+                            <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{student.name}</span>
                           </div>
-                        )}
-                        <div style={{ fontSize: 10, color: gray2, marginTop: 2 }}>{student.loginId}</div>
-                        <div style={{ fontSize: 10, marginTop: 3, color: student.profile ? green : gray2 }}>
-                          {student.profile ? "● 已测评" : "○ 未测评"} · {student.classCode}
-                        </div>
+                          {(student.wantsTalk || student.isGuide) && (
+                            <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 4 }}>
+                              {student.wantsTalk && (
+                                <span
+                                  style={{
+                                    fontSize: 12,
+                                    fontWeight: 700,
+                                    padding: "1px 6px",
+                                    borderRadius: 6,
+                                    background: "rgba(15,23,42,0.78)",
+                                    border: "1px solid rgba(250,204,21,0.5)",
+                                    color: yellow,
+                                  }}
+                                >
+                                  希望约谈
+                                </span>
+                              )}
+                              {student.isGuide && (
+                                <span
+                                  style={{
+                                    fontSize: 12,
+                                    fontWeight: 700,
+                                    padding: "1px 6px",
+                                    borderRadius: 6,
+                                    background: "rgba(15,23,42,0.78)",
+                                    border: "1px solid rgba(248,113,113,0.5)",
+                                    color: "#fca5a5",
+                                  }}
+                                >
+                                  重点引导型
+                                </span>
+                              )}
+                            </div>
+                          )}
+                          <div style={{ fontSize: 12, color: gray2, marginTop: 3 }}>{student.loginId}</div>
+                          <div style={{ fontSize: 12, marginTop: 3, color: student.profile ? green : gray2 }}>
+                            {student.profile ? "● 已测评" : "○ 未测评"} · {student.classCode}
+                          </div>
                       </button>
                     );
                   })}

@@ -52,8 +52,8 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
             👤
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 16, fontWeight: 800, color: text1 }}>{student.name}</div>
-            <div style={{ fontSize: 11, color: gray3, marginTop: 2 }}>
+            <div style={{ fontSize: 17, fontWeight: 800, color: text1 }}>{student.name}</div>
+            <div style={{ fontSize: 12, color: gray3, marginTop: 2 }}>
               {student.loginId} · {student.classCode} · {student.major}
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
             <div style={{ textAlign: "right" }}>
               <div
                 style={{
-                  fontSize: 10,
+                  fontSize: 12,
                   color: student.profile.final.color,
                   fontWeight: 700,
                   letterSpacing: 1,
@@ -72,7 +72,7 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
               </div>
               <div
                 style={{
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: 800,
                   color: student.profile.final.color,
                   padding: "4px 12px",
@@ -97,8 +97,8 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
                   background: student.wantsTalk ? "rgba(234,179,8,0.12)" : "rgba(248,113,113,0.1)",
                   border:
                     "1px solid " + (student.wantsTalk ? "rgba(250,204,21,0.4)" : "rgba(248,113,113,0.35)"),
-                  color: student.wantsTalk ? "#facc15" : "#f87171",
-                  fontSize: 13,
+                  color: student.wantsTalk ? yellow : red,
+                  fontSize: 14,
                   fontWeight: 700,
                   lineHeight: 1.6,
                 }}
@@ -110,7 +110,7 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
             )}
             <div
               style={{
-                fontSize: 13,
+                fontSize: 14,
                 color: text2,
                 lineHeight: 1.8,
                 padding: "12px 14px",
@@ -124,7 +124,7 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
             <div
               style={{
                 marginTop: 8,
-                fontSize: 11,
+                fontSize: 12,
                 color: gray3,
                 display: "flex",
                 justifyContent: "space-between",
@@ -132,14 +132,14 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
                 flexWrap: "wrap",
               }}
             >
-              <span>{student.profile.matchInfo}</span>
+              {student.profile.matchInfo ? <span>{student.profile.matchInfo}</span> : <span />}
               <span>最近测评：{formatDateTime(student.profile.createdAt)}</span>
             </div>
           </>
         ) : (
           <div
             style={{
-              fontSize: 13,
+              fontSize: 14,
               color: gray3,
               lineHeight: 1.8,
               padding: "12px 14px",
@@ -163,20 +163,21 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
               marginBottom: 16,
             }}
           >
-            <div style={{ fontSize: 13, color: text1, fontWeight: 700, marginBottom: 14 }}>八维画像快览</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ fontSize: 15, color: text1, fontWeight: 700, marginBottom: 14 }}>八维画像快览</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {DIMS.map(function (dim) {
                 const level = student.profile.lvls[dim];
                 const score = student.profile.raw[dim];
+                const maxScore = student.profile.maxDimScore || 8;
                 const levelColor = level === "H" ? green : level === "M" ? yellow : red;
                 const levelText = level === "H" ? "高" : level === "M" ? "中" : "低";
                 return (
                   <div key={dim} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <div style={{ width: 28, fontSize: 10, color: cyan, fontWeight: 700, flexShrink: 0 }}>{dim}</div>
-                    <div style={{ flex: 1, fontSize: 11, color: gray3 }}>{dimMeta[dim].name}</div>
+                    <div style={{ width: 32, fontSize: 12, color: cyan, fontWeight: 700, flexShrink: 0 }}>{dim}</div>
+                    <div style={{ flex: 1, fontSize: 14, color: text2 }}>{dimMeta[dim].name}</div>
                     <div
                       style={{
-                        width: 120,
+                        width: 110,
                         height: 6,
                         background: "rgba(30,41,59,0.6)",
                         borderRadius: 999,
@@ -186,7 +187,7 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
                     >
                       <div
                         style={{
-                          width: (score / 8) * 100 + "%",
+                          width: Math.min(100, (score / maxScore) * 100) + "%",
                           height: "100%",
                           background: "linear-gradient(90deg," + levelColor + "88," + levelColor + ")",
                           borderRadius: 999,
@@ -195,8 +196,8 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
                     </div>
                     <div
                       style={{
-                        width: 14,
-                        fontSize: 13,
+                        minWidth: 24,
+                        fontSize: 14,
                         fontWeight: 800,
                         color: levelColor,
                         textAlign: "right",
@@ -207,7 +208,7 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
                     </div>
                     <div
                       style={{
-                        fontSize: 10,
+                        fontSize: 12,
                         color: levelColor,
                         fontWeight: 700,
                         padding: "2px 8px",
@@ -256,10 +257,10 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
                 border: "1px solid " + metric.color + "33",
               }}
             >
-              <div style={{ fontSize: 11, color: gray1, marginBottom: 8 }}>{metric.label}</div>
+              <div style={{ fontSize: 12, color: gray1, marginBottom: 8 }}>{metric.label}</div>
               <div style={{ fontSize: 24, fontWeight: 800, color: metric.color }}>
                 {metric.value}
-                <span style={{ fontSize: 11, fontWeight: 600, marginLeft: 4 }}>次</span>
+                <span style={{ fontSize: 12, fontWeight: 600, marginLeft: 4 }}>次</span>
               </div>
             </div>
           );
@@ -285,11 +286,11 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
             flexWrap: "wrap",
           }}
         >
-          <div style={{ fontSize: 13, color: text1, fontWeight: 700 }}>最近学习记录</div>
-          <div style={{ fontSize: 10, color: gray2 }}>仅记录行为类型与时间，不保存对话内容、作答文字或图片</div>
+          <div style={{ fontSize: 15, color: text1, fontWeight: 700 }}>最近学习记录</div>
+          <div style={{ fontSize: 12, color: gray2 }}>仅记录行为类型与时间，不保存对话内容、作答文字或图片</div>
         </div>
         {student.activities.length === 0 ? (
-          <div style={{ fontSize: 12, color: gray3, padding: "12px 0" }}>暂无学习行为记录。</div>
+          <div style={{ fontSize: 14, color: gray3, padding: "12px 0" }}>暂无学习行为记录。</div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {student.activities
@@ -313,15 +314,15 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
                       padding: "9px 12px",
                       background: "rgba(15,23,42,0.5)",
                       borderRadius: 10,
-                      borderLeft: "3px solid rgba(6,182,212,0.4)",
+                      borderLeft: "3px solid rgba(34,211,238,0.4)",
                     }}
                   >
-                    <div style={{ fontSize: 12, color: cyan, fontWeight: 600, flexShrink: 0 }}>
+                    <div style={{ fontSize: 13, color: cyan, fontWeight: 600, flexShrink: 0 }}>
                       {EVENT_LABELS[row.event_type] || row.event_type}
                     </div>
                     <div
                       style={{
-                        fontSize: 11,
+                        fontSize: 13,
                         color: gray3,
                         flex: 1,
                         minWidth: 0,
@@ -332,7 +333,7 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
                     >
                       {reference}
                     </div>
-                    <div style={{ fontSize: 10, color: gray2, flexShrink: 0 }}>{formatDateTime(row.created_at)}</div>
+                    <div style={{ fontSize: 12, color: gray2, flexShrink: 0 }}>{formatDateTime(row.created_at)}</div>
                   </div>
                 );
               })}
@@ -351,8 +352,8 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
       >
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, flexWrap: "wrap" }}>
           <XiaoBei size={26} speaking={adviceLoading} />
-          <span style={{ fontSize: 13, fontWeight: 700, color: purple }}>AI 个性化教学建议</span>
-          <span style={{ fontSize: 10, color: gray2 }}>只在点击后生成，结果不写入数据库</span>
+          <span style={{ fontSize: 15, fontWeight: 700, color: purple }}>AI 个性化教学建议</span>
+          <span style={{ fontSize: 12, color: gray2 }}>只在点击后生成，结果不写入数据库</span>
           <button
             onClick={onGenerateAdvice}
             disabled={!student.profile || adviceLoading}
@@ -360,10 +361,10 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
               marginLeft: "auto",
               padding: "6px 14px",
               borderRadius: 8,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
-              background: student.profile ? "rgba(139,92,246,0.18)" : "rgba(51,65,85,0.4)",
-              border: "1px solid " + (student.profile ? "rgba(139,92,246,0.4)" : "rgba(51,65,85,0.4)"),
+              background: student.profile ? "rgba(192,132,252,0.18)" : "rgba(30,41,59,0.7)",
+              border: "1px solid " + (student.profile ? "rgba(192,132,252,0.4)" : "rgba(51,65,85,0.4)"),
               color: student.profile ? purple : gray2,
               cursor: student.profile && !adviceLoading ? "pointer" : "not-allowed",
             }}
@@ -374,7 +375,7 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
         {!student.profile ? (
           <div
             style={{
-              fontSize: 12,
+              fontSize: 14,
               color: gray3,
               padding: "10px 14px",
               background: "rgba(15,23,42,0.5)",
@@ -386,7 +387,7 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
         ) : adviceLoading ? (
           <div
             style={{
-              fontSize: 13,
+              fontSize: 14,
               color: purple,
               padding: "10px 14px",
               background: "rgba(15,23,42,0.5)",
@@ -399,7 +400,7 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
         ) : advice ? (
           <div
             style={{
-              fontSize: 13.5,
+              fontSize: 14,
               color: text2,
               lineHeight: 1.85,
               padding: "10px 14px",
@@ -412,7 +413,7 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
         ) : (
           <div
             style={{
-              fontSize: 12,
+              fontSize: 14,
               color: gray3,
               padding: "10px 14px",
               background: "rgba(15,23,42,0.5)",
@@ -422,7 +423,7 @@ export default function StudentDetail({ student, classRecords, advice, adviceLoa
             点击右上角“生成建议”，系统将结合该生画像与关注维度给出教学参考。
           </div>
         )}
-        {adviceError && <div style={{ marginTop: 8, fontSize: 11, color: red }}>{adviceError}</div>}
+        {adviceError && <div style={{ marginTop: 8, fontSize: 12, color: red }}>{adviceError}</div>}
       </div>
     </>
   );

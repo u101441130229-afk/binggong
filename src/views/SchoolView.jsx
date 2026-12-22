@@ -224,7 +224,7 @@ export default function SchoolView() {
             animation: "spin 0.8s linear infinite",
           }}
         />
-        <div style={{ fontSize: 12 }}>正在读取学院数据…</div>
+        <div style={{ fontSize: 14 }}>正在读取学院数据…</div>
       </div>
     );
   }
@@ -260,7 +260,7 @@ export default function SchoolView() {
         </div>
         <div>
           <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>学校思政教学数据看板</div>
-          <div style={{ fontSize: 11, color: gray1, marginTop: 2 }}>装备工程学院 · 数据读取自数据库</div>
+          <div style={{ fontSize: 12, color: gray1, marginTop: 2 }}>装备工程学院 · 数据读取自数据库</div>
         </div>
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 8 }}>
           <button
@@ -270,12 +270,12 @@ export default function SchoolView() {
               });
             }}
             style={{
-              padding: "5px 12px",
+              padding: "6px 12px",
               borderRadius: 8,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 600,
               background: "rgba(234,179,8,0.15)",
-              border: "1px solid rgba(234,179,8,0.3)",
+              border: "1px solid rgba(250,204,21,0.35)",
               color: yellow,
               cursor: "pointer",
             }}
@@ -286,9 +286,9 @@ export default function SchoolView() {
             onClick={handleExport}
             disabled={records.length === 0}
             style={{
-              padding: "5px 12px",
+              padding: "6px 12px",
               borderRadius: 8,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 600,
               background: "rgba(34,197,94,0.12)",
               border: "1px solid rgba(34,197,94,0.3)",
@@ -304,7 +304,7 @@ export default function SchoolView() {
 
       <div style={{ maxWidth: 780, margin: "0 auto", padding: "20px 16px" }}>
         {loadError ? (
-          <div style={{ padding: 24, textAlign: "center", color: red, fontSize: 13, lineHeight: 1.8 }}>
+          <div style={{ padding: 24, textAlign: "center", color: red, fontSize: 14, lineHeight: 1.8 }}>
             {loadError}
             <div style={{ marginTop: 12 }}>
               <button
@@ -318,10 +318,10 @@ export default function SchoolView() {
                 style={{
                   padding: "8px 18px",
                   borderRadius: 10,
-                  border: "1px solid rgba(239,68,68,0.3)",
-                  background: "rgba(239,68,68,0.08)",
+                  border: "1px solid rgba(248,113,113,0.35)",
+                  background: "rgba(248,113,113,0.1)",
                   color: red,
-                  fontSize: 12,
+                  fontSize: 13,
                   cursor: "pointer",
                 }}
               >
@@ -343,7 +343,7 @@ export default function SchoolView() {
             />
 
             <div style={{ marginBottom: 20 }}>
-              <div style={{ fontSize: 13, color: gray1, marginBottom: 10, fontWeight: 600 }}>学生思政画像类型分布</div>
+              <div style={{ fontSize: 14, color: text1, marginBottom: 10, fontWeight: 700 }}>学生思政画像类型分布</div>
               <div
                 style={{
                   background: dark2,
@@ -357,17 +357,17 @@ export default function SchoolView() {
             </div>
 
             <div style={{ marginBottom: 20 }}>
-              <div style={{ fontSize: 13, color: gray1, marginBottom: 10, fontWeight: 600 }}>班级思政画像分布</div>
+              <div style={{ fontSize: 14, color: text1, marginBottom: 10, fontWeight: 700 }}>班级思政画像分布</div>
               <ClassTable rows={classStats} />
             </div>
 
             <div style={{ marginBottom: 20 }}>
-              <div style={{ fontSize: 13, color: gray1, marginBottom: 10, fontWeight: 600 }}>专业测评参与情况</div>
+              <div style={{ fontSize: 14, color: text1, marginBottom: 10, fontWeight: 700 }}>专业测评参与情况</div>
               <MajorTable rows={majorStats} />
             </div>
 
             <div style={{ marginBottom: 20 }}>
-              <div style={{ fontSize: 13, color: gray1, marginBottom: 10, fontWeight: 600 }}>近 4 周测评提交次数</div>
+              <div style={{ fontSize: 14, color: text1, marginBottom: 10, fontWeight: 700 }}>近 4 周测评提交次数</div>
               <div
                 style={{
                   background: dark2,
@@ -397,8 +397,8 @@ export default function SchoolView() {
             >
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, flexWrap: "wrap" }}>
                 <span>📊</span>
-                <span style={{ fontSize: 13, fontWeight: 700, color: yellow }}>AI 数据分析</span>
-                <span style={{ fontSize: 10, color: gray2 }}>只在点击后生成，结果不写入数据库</span>
+                <span style={{ fontSize: 15, fontWeight: 700, color: yellow }}>AI 数据分析</span>
+                <span style={{ fontSize: 12, color: gray2 }}>只在点击后生成，结果不写入数据库</span>
                 <button
                   onClick={generateAnalysis}
                   disabled={!hasDimensionData || aiLoading}
@@ -406,10 +406,10 @@ export default function SchoolView() {
                     marginLeft: "auto",
                     padding: "6px 14px",
                     borderRadius: 8,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 700,
-                    background: hasDimensionData ? "rgba(234,179,8,0.15)" : "rgba(51,65,85,0.4)",
-                    border: "1px solid " + (hasDimensionData ? "rgba(234,179,8,0.35)" : "rgba(51,65,85,0.4)"),
+                    background: hasDimensionData ? "rgba(234,179,8,0.15)" : "rgba(30,41,59,0.7)",
+                    border: "1px solid " + (hasDimensionData ? "rgba(250,204,21,0.35)" : "rgba(51,65,85,0.4)"),
                     color: hasDimensionData ? yellow : gray2,
                     cursor: hasDimensionData && !aiLoading ? "pointer" : "not-allowed",
                   }}
@@ -420,7 +420,7 @@ export default function SchoolView() {
               {!hasDimensionData ? (
                 <div
                   style={{
-                    fontSize: 12,
+                    fontSize: 14,
                     color: gray3,
                     padding: "10px 14px",
                     background: "rgba(15,23,42,0.5)",
@@ -432,7 +432,7 @@ export default function SchoolView() {
               ) : aiLoading ? (
                 <div
                   style={{
-                    fontSize: 13,
+                    fontSize: 14,
                     color: yellow,
                     padding: "10px 14px",
                     background: "rgba(15,23,42,0.5)",
@@ -445,7 +445,7 @@ export default function SchoolView() {
               ) : aiText ? (
                 <div
                   style={{
-                    fontSize: 13,
+                    fontSize: 14,
                     color: text2,
                     lineHeight: 1.85,
                     padding: "10px 14px",
@@ -458,7 +458,7 @@ export default function SchoolView() {
               ) : (
                 <div
                   style={{
-                    fontSize: 12,
+                    fontSize: 14,
                     color: gray3,
                     padding: "10px 14px",
                     background: "rgba(15,23,42,0.5)",
@@ -468,7 +468,7 @@ export default function SchoolView() {
                   点击右上角“生成分析”，系统将结合群体八维均值与参与情况给出教学参考。
                 </div>
               )}
-              {aiError && <div style={{ marginTop: 8, fontSize: 11, color: red }}>{aiError}</div>}
+              {aiError && <div style={{ marginTop: 8, fontSize: 12, color: red }}>{aiError}</div>}
             </div>
           </>
         )}

@@ -12,9 +12,10 @@ export default function ClassRadar({ student, classRecords }) {
   }).length;
   const hasClass = assessedPeers > 1;
   const angleStep = (Math.PI * 2) / DIMS.length;
-  const centerX = 130;
-  const centerY = 120;
-  const radius = 72;
+  const centerX = 160;
+  const centerY = 135;
+  const radius = 74;
+  const maxDimScore = student.profile.maxDimScore || 8;
 
   function point(index, ratio) {
     const angle = -Math.PI / 2 + index * angleStep;
@@ -38,7 +39,7 @@ export default function ClassRadar({ student, classRecords }) {
   );
   const classPath = buildPath(
     classAverages.map(function (item) {
-      return item.avg === null ? 0 : Math.max(0.06, item.avg / 8);
+      return item.avg === null ? 0 : Math.min(1, Math.max(0.06, item.avg / maxDimScore));
     })
   );
   const grids = [0.33, 0.67, 1]
@@ -78,8 +79,8 @@ export default function ClassRadar({ student, classRecords }) {
         }}
       >
         <div>
-          <div style={{ fontSize: 13, color: text1, fontWeight: 700 }}>本班八维画像均值（{student.classCode}）</div>
-          <div style={{ fontSize: 11, color: gray2, marginTop: 3 }}>
+          <div style={{ fontSize: 15, color: text1, fontWeight: 700 }}>本班八维画像均值（{student.classCode}）</div>
+          <div style={{ fontSize: 12, color: gray2, marginTop: 3 }}>
             已测评 {assessedPeers} 人 · 数据来自本人测评记录
           </div>
         </div>
@@ -90,13 +91,13 @@ export default function ClassRadar({ student, classRecords }) {
               alignItems: "center",
               gap: 6,
               padding: "5px 10px",
-              background: "rgba(6,182,212,0.08)",
+              background: "rgba(34,211,238,0.08)",
               borderRadius: 8,
-              border: "1px solid rgba(6,182,212,0.2)",
+              border: "1px solid rgba(34,211,238,0.2)",
             }}
           >
             <div style={{ width: 10, height: 10, borderRadius: 2, background: cyan }} />
-            <div style={{ fontSize: 11, color: text1, fontWeight: 600 }}>该生</div>
+            <div style={{ fontSize: 12, color: text1, fontWeight: 600 }}>该生</div>
           </div>
           {hasClass && (
             <div
@@ -105,9 +106,9 @@ export default function ClassRadar({ student, classRecords }) {
                 alignItems: "center",
                 gap: 6,
                 padding: "5px 10px",
-                background: "rgba(168,85,247,0.08)",
+                background: "rgba(192,132,252,0.08)",
                 borderRadius: 8,
-                border: "1px solid rgba(168,85,247,0.2)",
+                border: "1px solid rgba(192,132,252,0.2)",
               }}
             >
               <div
@@ -119,16 +120,16 @@ export default function ClassRadar({ student, classRecords }) {
                   border: "2px dashed " + purple,
                 }}
               />
-              <div style={{ fontSize: 11, color: text1, fontWeight: 600 }}>班级均值</div>
+              <div style={{ fontSize: 12, color: text1, fontWeight: 600 }}>班级均值</div>
             </div>
           )}
         </div>
       </div>
 
       <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}>
-        <svg width="340" height="300" viewBox="0 0 260 240">
+        <svg width="320" height="270" viewBox="0 0 320 270" style={{ maxWidth: "100%", height: "auto" }}>
           {grids.map(function (path, index) {
-            return <path key={index} d={path} fill="none" stroke="rgba(100,116,139,0.18)" strokeWidth="1" />;
+            return <path key={index} d={path} fill="none" stroke="rgba(148,163,184,0.2)" strokeWidth="1" />;
           })}
           {DIMS.map(function (dim, index) {
             const item = point(index, 1);
@@ -139,7 +140,7 @@ export default function ClassRadar({ student, classRecords }) {
                 y1={centerY}
                 x2={item.x.toFixed(1)}
                 y2={item.y.toFixed(1)}
-                stroke="rgba(100,116,139,0.15)"
+                stroke="rgba(148,163,184,0.18)"
                 strokeWidth="1"
               />
             );
@@ -147,25 +148,25 @@ export default function ClassRadar({ student, classRecords }) {
           {hasClass && (
             <path
               d={classPath}
-              fill="rgba(168,85,247,0.15)"
+              fill="rgba(192,132,252,0.15)"
               stroke={purple}
               strokeWidth="1.5"
               strokeLinejoin="round"
               strokeDasharray="4 2"
             />
           )}
-          <path d={personalPath} fill="rgba(6,182,212,0.12)" stroke={cyan} strokeWidth="2" strokeLinejoin="round" />
+          <path d={personalPath} fill="rgba(34,211,238,0.14)" stroke={cyan} strokeWidth="2" strokeLinejoin="round" />
           {DIMS.map(function (dim, index) {
-            const item = point(index, 1.28);
+            const item = point(index, 1.22);
             const anchor = item.x < centerX - 4 ? "end" : item.x > centerX + 4 ? "start" : "middle";
             const levelColor =
               student.profile.lvls[dim] === "H" ? green : student.profile.lvls[dim] === "M" ? yellow : red;
             return (
               <g key={dim}>
-                <text x={item.x} y={item.y - 3} textAnchor={anchor} fontSize="8" fontWeight="700" fill={levelColor}>
+                <text x={item.x} y={item.y - 3} textAnchor={anchor} fontSize="13" fontWeight="700" fill={levelColor}>
                   {dim}
                 </text>
-                <text x={item.x} y={item.y + 8} textAnchor={anchor} fontSize="7" fill="#64748b">
+                <text x={item.x} y={item.y + 13} textAnchor={anchor} fontSize="12.5" fill={gray3}>
                   {dimMeta[dim].name}
                 </text>
               </g>
@@ -178,12 +179,12 @@ export default function ClassRadar({ student, classRecords }) {
         <div
           style={{
             padding: "10px 12px",
-            background: "rgba(139,92,246,0.06)",
+            background: "rgba(192,132,252,0.06)",
             borderRadius: 10,
-            border: "1px solid rgba(139,92,246,0.15)",
+            border: "1px solid rgba(192,132,252,0.18)",
           }}
         >
-          <div style={{ fontSize: 11, color: purple, fontWeight: 700, marginBottom: 8 }}>
+          <div style={{ fontSize: 12, color: purple, fontWeight: 700, marginBottom: 8 }}>
             与班级均值对比（个人得分 / 班级均分）
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -208,20 +209,20 @@ export default function ClassRadar({ student, classRecords }) {
                       difference > 0
                         ? "rgba(34,197,94,0.08)"
                         : difference < 0
-                          ? "rgba(239,68,68,0.08)"
-                          : "rgba(51,65,85,0.3)",
+                          ? "rgba(248,113,113,0.08)"
+                          : "rgba(30,41,59,0.6)",
                     border:
                       "1px solid " +
                       (difference > 0
-                        ? "rgba(34,197,94,0.2)"
+                        ? "rgba(74,222,128,0.25)"
                         : difference < 0
-                          ? "rgba(239,68,68,0.2)"
-                          : "rgba(51,65,85,0.3)"),
+                          ? "rgba(248,113,113,0.25)"
+                          : "rgba(148,163,184,0.25)"),
                   }}
                 >
-                  <span style={{ fontSize: 10, color: color, fontWeight: 700 }}>{icon}</span>
-                  <span style={{ fontSize: 10, color: color, fontWeight: 600 }}>{dim}</span>
-                  <span style={{ fontSize: 10, color: gray3 }}>
+                  <span style={{ fontSize: 12, color: color, fontWeight: 700 }}>{icon}</span>
+                  <span style={{ fontSize: 12, color: color, fontWeight: 600 }}>{dimMeta[dim].name}</span>
+                  <span style={{ fontSize: 12, color: gray3 }}>
                     {personal} / {average.avg === null ? "暂无" : average.avg}
                   </span>
                 </div>
@@ -235,7 +236,7 @@ export default function ClassRadar({ student, classRecords }) {
             padding: "10px 12px",
             background: "rgba(15,23,42,0.5)",
             borderRadius: 10,
-            fontSize: 11,
+            fontSize: 13,
             color: gray3,
           }}
         >

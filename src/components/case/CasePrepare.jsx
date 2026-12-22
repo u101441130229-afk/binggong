@@ -1,6 +1,6 @@
 // 兵工铸魂·智绘易学AI思政教学应用软件 V1.0
 // 案例学习准备：按顺序展示案例背景、图片资料、思政映射与引导问题的加载状态。
-import { blue, gray1, gray3, green, text1 } from "../../constants.js";
+import { blue, gray1, gray2, gray3, green, text1 } from "../../constants.js";
 
 const PREPARE_STEPS = [
   { label: "案例背景", desc: "整理型号研制历程与关键节点", icon: "📖" },
@@ -59,7 +59,7 @@ export default function CasePrepare({ prepareStep }) {
                   <div style={{ fontSize: 14, fontWeight: 600, color: done ? text1 : gray1 }}>{step.label}</div>
                   <div style={{ fontSize: 12, color: gray3, marginTop: 2 }}>{step.desc}</div>
                 </div>
-                <div style={{ fontSize: 11, color: done ? green : current ? blue : "#334155", fontWeight: 600 }}>
+                <div style={{ fontSize: 12, color: done ? green : current ? blue : gray2, fontWeight: 600 }}>
                   {done ? "✓ 完成" : current ? "准备中…" : "等待"}
                 </div>
               </div>
@@ -92,8 +92,8 @@ export default function CasePrepare({ prepareStep }) {
                   </div>
                   <div
                     style={{
-                      fontSize: 10,
-                      color: done ? "rgba(34,197,94,0.6)" : "rgba(51,65,85,0.5)",
+                      fontSize: 12,
+                      color: done ? green : gray2,
                       marginLeft: 4,
                     }}
                   >

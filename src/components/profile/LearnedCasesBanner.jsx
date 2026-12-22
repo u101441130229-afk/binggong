@@ -19,7 +19,7 @@ export default function LearnedCasesBanner({ learnedCases }) {
     >
       <div style={{ fontSize: 22 }}>🏅</div>
       <div style={{ flex: 1 }}>
-        <div style={{ fontSize: 12, color: green, fontWeight: 700, marginBottom: 4 }}>
+        <div style={{ fontSize: 13, color: green, fontWeight: 700, marginBottom: 4 }}>
           兵工学习进度 · 已完成 {learnedCases.length}/{CASE_ORDER.length} 个案例
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -29,11 +29,11 @@ export default function LearnedCasesBanner({ learnedCases }) {
               <span
                 key={id}
                 style={{
-                  fontSize: 11,
+                  fontSize: 12,
                   padding: "3px 10px",
                   borderRadius: 999,
                   fontWeight: 600,
-                  background: done ? "rgba(34,197,94,0.15)" : "rgba(51,65,85,0.3)",
+                  background: done ? "rgba(34,197,94,0.15)" : "rgba(30,41,59,0.7)",
                   color: done ? green : gray2,
                   border: "1px solid " + (done ? "rgba(34,197,94,0.3)" : "rgba(51,65,85,0.3)"),
                 }}

@@ -68,7 +68,7 @@ function LoadingScreen({ label }) {
           animation: "spin 0.8s linear infinite",
         }}
       />
-      <div style={{ fontSize: 12 }}>{label || "加载中…"}</div>
+      <div style={{ fontSize: 14 }}>{label || "加载中…"}</div>
     </div>
   );
 }
@@ -159,10 +159,10 @@ export default function App() {
             style={{ width: 28, height: 28, borderRadius: 8, objectFit: "cover", flexShrink: 0 }}
           />
           <div className="app-brand-name" style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: text1, whiteSpace: "nowrap" }} title={APP_NAME}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: text1, whiteSpace: "nowrap" }} title={APP_NAME}>
               {APP_SHORT_NAME}
             </div>
-            <div style={{ fontSize: 9, color: gray2, whiteSpace: "nowrap" }}>AI思政教学</div>
+            <div style={{ fontSize: 12, color: gray2, whiteSpace: "nowrap" }}>AI思政教学</div>
           </div>
         </div>
 
@@ -180,7 +180,7 @@ export default function App() {
                     flex: "1 0 auto",
                     minWidth: 88,
                     padding: "13px 14px",
-                    fontSize: 13,
+                    fontSize: 14,
                     fontWeight: active ? 700 : 500,
                     color: active ? tab.color : gray1,
                     background: active ? "rgba(59,130,246,0.08)" : "transparent",
@@ -226,13 +226,13 @@ export default function App() {
             {ROLE_ICONS[profile.role] || "👤"}
           </div>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: roleColor, whiteSpace: "nowrap" }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: roleColor, whiteSpace: "nowrap" }}>
               {profile.name} · {ROLE_LABELS[profile.role] || "用户"}
             </div>
             <div
               className="app-user-sub"
               style={{
-                fontSize: 9,
+                fontSize: 12,
                 color: gray2,
                 whiteSpace: "nowrap",
                 overflow: "hidden",
@@ -249,7 +249,7 @@ export default function App() {
           onClick={handleLogout}
           style={{
             padding: "13px 12px",
-            fontSize: 11,
+            fontSize: 12,
             color: gray3,
             background: "transparent",
             border: "none",

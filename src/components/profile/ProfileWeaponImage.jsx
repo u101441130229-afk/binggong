@@ -40,7 +40,7 @@ export default function ProfileWeaponImage({ src, color, typeName }) {
             minHeight: 120,
           }}
         >
-          <div style={{ fontSize: 11, color: "rgba(100,116,139,0.6)", animation: "pulse 1s infinite" }}>
+          <div style={{ fontSize: 12, color: "#94a3b8", animation: "pulse 1s infinite" }}>
             加载画像图…
           </div>
         </div>
@@ -84,9 +84,9 @@ export default function ProfileWeaponImage({ src, color, typeName }) {
             left: 14,
             padding: "4px 10px",
             borderRadius: 999,
-            background: "rgba(0,0,0,0.55)",
+            background: "rgba(10,15,26,0.75)",
             border: "1px solid " + color + "66",
-            fontSize: 10,
+            fontSize: 12,
             color: color,
             fontWeight: 700,
             backdropFilter: "blur(4px)",

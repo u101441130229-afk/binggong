@@ -95,7 +95,7 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
             width: 36,
             height: 36,
             borderRadius: 10,
-            background: "linear-gradient(135deg,#3b82f6,#06b6d4)",
+            background: "linear-gradient(135deg,#1d4ed8,#0e7490)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -108,7 +108,7 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
         </div>
         <div>
           <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>兵工案例 · 智能学习</div>
-          <div style={{ fontSize: 11, color: gray1, marginTop: 2 }}>当前案例：{currentCase.name}</div>
+          <div style={{ fontSize: 12, color: gray1, marginTop: 2 }}>当前案例：{currentCase.name}</div>
         </div>
         <div style={{ marginLeft: "auto" }}>
           <button
@@ -116,9 +116,9 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
               setShowGraph(true);
             }}
             style={{
-              fontSize: 10,
+              fontSize: 12,
               color: cyan,
-              padding: "4px 10px",
+              padding: "5px 12px",
               background: "rgba(6,182,212,0.1)",
               border: "1px solid rgba(6,182,212,0.25)",
               borderRadius: 999,
@@ -191,7 +191,7 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
                     style={{
                       padding: "4px 12px",
                       borderRadius: 20,
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 600,
                       background: "rgba(34,197,94,0.1)",
                       border: "1px solid rgba(34,197,94,0.25)",
@@ -218,8 +218,8 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
             >
               <XiaoBei size={56} speaking={true} />
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 11, color: cyan, fontWeight: 600, marginBottom: 4 }}>小备讲解</div>
-                <div style={{ fontSize: 13, color: text2, lineHeight: 1.7 }}>
+                <div style={{ fontSize: 12, color: cyan, fontWeight: 600, marginBottom: 4 }}>小备讲解</div>
+                <div style={{ fontSize: 14, color: text2, lineHeight: 1.75 }}>
                   这是 {currentCase.title} 的故事。读完之后，我会和你一起，从三个角度展开思考。
                 </div>
               </div>
@@ -246,13 +246,13 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
                 }}
               >
                 <span>📖</span>
-                <span style={{ fontSize: 14, fontWeight: 700 }}>{currentCase.title}</span>
+                <span style={{ fontSize: 15, fontWeight: 700 }}>{currentCase.title}</span>
                 <span
                   style={{
                     marginLeft: "auto",
-                    fontSize: 11,
+                    fontSize: 12,
                     color: gray3,
-                    background: "rgba(59,130,246,0.1)",
+                    background: "rgba(59,130,246,0.12)",
                     padding: "3px 10px",
                     borderRadius: 10,
                   }}
@@ -265,7 +265,7 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
               )}
               <div style={{ padding: "16px 18px" }}>
                 {!contentDone ? (
-                  <div style={{ fontSize: 13.5, lineHeight: 1.9, color: text2, whiteSpace: "pre-wrap" }}>
+                  <div style={{ fontSize: 15, lineHeight: 1.9, color: text2, whiteSpace: "pre-wrap" }}>
                     {typedContent}
                     <span style={{ animation: "pulse 0.8s infinite" }}>▍</span>
                   </div>
@@ -275,7 +275,7 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
                       <div
                         key={index}
                         style={{
-                          fontSize: 13.5,
+                          fontSize: 15,
                           lineHeight: 1.9,
                           color: text2,
                           marginBottom: index < all.length - 1 ? 14 : 0,
@@ -296,7 +296,7 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
                     borderTop: "1px solid rgba(51,65,85,0.3)",
                     display: "flex",
                     gap: 12,
-                    fontSize: 11,
+                    fontSize: 12,
                     color: gray3,
                     flexWrap: "wrap",
                   }}
@@ -324,10 +324,10 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
                 >
                   <span>🔗</span>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 11, color: yellow, fontWeight: 600, marginBottom: 4 }}>
+                    <div style={{ fontSize: 12, color: yellow, fontWeight: 600, marginBottom: 4 }}>
                       思政映射 · 本案例关联主题
                     </div>
-                    <div style={{ fontSize: 13, color: "#fbbf24" }}>{currentCase.tags.join(" · ")}</div>
+                    <div style={{ fontSize: 14, color: "#fbbf24" }}>{currentCase.tags.join(" · ")}</div>
                   </div>
                 </div>
 
@@ -350,8 +350,8 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
                     }}
                   >
                     <span>💡</span>
-                    <span style={{ fontSize: 14, fontWeight: 700 }}>引导思考</span>
-                    <span style={{ marginLeft: "auto", fontSize: 10, color: gray2 }}>写下你的思考，小备会回应</span>
+                    <span style={{ fontSize: 15, fontWeight: 700 }}>引导思考</span>
+                    <span style={{ marginLeft: "auto", fontSize: 12, color: gray2 }}>写下你的思考，小备会回应</span>
                   </div>
                   <div style={{ padding: "14px 18px", display: "flex", flexDirection: "column", gap: 14 }}>
                     {currentCase.questions.map(function (question, index) {
@@ -372,7 +372,7 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
                         borderRadius: 12,
                         fontSize: 14,
                         fontWeight: 700,
-                        background: completing ? "rgba(51,65,85,0.6)" : "linear-gradient(135deg,#22c55e,#16a34a)",
+                        background: completing ? "rgba(30,41,59,0.7)" : "linear-gradient(135deg,#15803d,#0f766e)",
                         border: "none",
                         color: completing ? gray2 : "#fff",
                         cursor: completing ? "wait" : "pointer",
@@ -393,7 +393,7 @@ export default function CaseStudyView({ caseId, learnedCases = [], onComplete, o
                         background: "transparent",
                         border: "1px solid rgba(59,130,246,0.2)",
                         color: "#60a5fa",
-                        fontSize: 13,
+                        fontSize: 14,
                         cursor: "pointer",
                         fontWeight: 600,
                       }}

@@ -110,7 +110,7 @@ export default function ProfileResultView({
         }}
       >
         <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>你的兵工思政画像</div>
-        <div style={{ fontSize: 11, color: gray1, marginTop: 2 }}>基于 16 题作答 · 8 维成长画像 · 匹配度计算</div>
+        <div style={{ fontSize: 12, color: gray1, marginTop: 2 }}>基于 16 题作答 · 8 维成长画像</div>
       </div>
 
       <div style={{ maxWidth: 780, margin: "0 auto", padding: "20px 16px" }}>
@@ -129,15 +129,15 @@ export default function ProfileResultView({
         >
           <XiaoBei size={48} speaking={false} />
           <div style={{ flex: 1 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
-              <div style={{ fontSize: 11, color: cyan, fontWeight: 600 }}>小备 · {greeting}</div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, flexWrap: "wrap" }}>
+              <div style={{ fontSize: 12, color: cyan, fontWeight: 600 }}>小备 · {greeting}</div>
               <div
                 style={{
-                  fontSize: 9,
+                  fontSize: 12,
                   color: aiAnalysis ? green : gray2,
-                  padding: "1px 6px",
-                  background: aiAnalysis ? "rgba(34,197,94,0.1)" : "rgba(51,65,85,0.3)",
-                  border: aiAnalysis ? "1px solid rgba(34,197,94,0.3)" : "none",
+                  padding: "1px 8px",
+                  background: aiAnalysis ? "rgba(34,197,94,0.12)" : "rgba(30,41,59,0.7)",
+                  border: aiAnalysis ? "1px solid rgba(74,222,128,0.35)" : "1px solid rgba(148,163,184,0.25)",
                   borderRadius: 999,
                   fontWeight: 600,
                 }}
@@ -145,7 +145,7 @@ export default function ProfileResultView({
                 {aiAnalysis ? "AI 寄语" : aiPending ? "AI 寄语生成中…" : "本地寄语"}
               </div>
             </div>
-            <div style={{ fontSize: 13.5, color: text2, lineHeight: 1.8 }}>
+            <div style={{ fontSize: 14, color: text2, lineHeight: 1.8 }}>
               {typedWelcome}
               {!welcomeDone && <span style={{ animation: "pulse 0.8s infinite" }}>▍</span>}
             </div>
@@ -178,12 +178,12 @@ export default function ProfileResultView({
             }}
           />
           <div style={{ position: "relative", padding: "24px 22px" }}>
-            <div style={{ fontSize: 11, color: type.color, fontWeight: 700, letterSpacing: 2, marginBottom: 8 }}>
+            <div style={{ fontSize: 12, color: type.color, fontWeight: 700, letterSpacing: 2, marginBottom: 8 }}>
               画像类型 · {type.code}
             </div>
             <div style={{ fontSize: 30, fontWeight: 800, marginBottom: 10, letterSpacing: -0.5 }}>{type.cn}</div>
-            <div style={{ fontSize: 14, color: text2, marginBottom: 12, fontStyle: "italic" }}>{type.intro}</div>
-            <div style={{ fontSize: 13.5, color: text2, lineHeight: 1.85 }}>{type.desc}</div>
+            <div style={{ fontSize: 15, color: text2, marginBottom: 12, fontStyle: "italic" }}>{type.intro}</div>
+            <div style={{ fontSize: 14, color: text2, lineHeight: 1.85 }}>{type.desc}</div>
             {profile.matchInfo && (
               <div
                 style={{
@@ -192,10 +192,10 @@ export default function ProfileResultView({
                   alignItems: "center",
                   gap: 8,
                   padding: "6px 12px",
-                  background: "rgba(15,23,42,0.6)",
+                  background: "rgba(15,23,42,0.7)",
                   border: "1px solid " + type.color + "44",
                   borderRadius: 999,
-                  fontSize: 11,
+                  fontSize: 12,
                   color: type.color,
                   fontWeight: 600,
                 }}
@@ -212,8 +212,8 @@ export default function ProfileResultView({
                   borderRadius: 12,
                   background: "rgba(34,197,94,0.12)",
                   border: "1px solid rgba(74,222,128,0.4)",
-                  color: "#4ade80",
-                  fontSize: 13,
+                  color: green,
+                  fontSize: 14,
                   fontWeight: 700,
                   lineHeight: 1.6,
                 }}
@@ -230,7 +230,7 @@ export default function ProfileResultView({
                 marginTop: 14,
                 padding: "10px 14px",
                 borderRadius: 12,
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: 700,
                 background: "rgba(234,179,8,0.1)",
                 border: "1px solid rgba(234,179,8,0.3)",
@@ -263,23 +263,46 @@ export default function ProfileResultView({
             marginBottom: 18,
           }}
         >
-          <div style={{ fontSize: 13, fontWeight: 700, color: text1, marginBottom: 4 }}>八维成长画像</div>
-          <div style={{ fontSize: 11, color: gray1, marginBottom: 14 }}>点击维度查看说明</div>
-          <RadarChart lvls={profile.lvls} size={310} />
-          <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6 }}>
+          <div style={{ fontSize: 15, fontWeight: 700, color: text1, marginBottom: 4 }}>八维成长画像</div>
+          <div style={{ fontSize: 12, color: gray1, marginBottom: 14 }}>点击维度查看说明</div>
+          <RadarChart lvls={profile.lvls} />
+          <div
+            style={{
+              marginTop: 14,
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit,minmax(135px,1fr))",
+              gap: 8,
+            }}
+          >
             {DIMS.map(function (dim) {
               const level = profile.lvls[dim];
               const score = profile.raw[dim];
               const levelColor = level === "H" ? green : level === "M" ? yellow : red;
+              const maxScore = profile.maxDimScore || 8;
               return (
                 <div
                   key={dim}
-                  style={{ padding: "6px 8px", background: "rgba(15,23,42,0.5)", borderRadius: 8, textAlign: "center" }}
+                  data-testid={`dim-card-${dim}`}
+                  style={{
+                    padding: "8px 10px",
+                    background: "rgba(15,23,42,0.65)",
+                    border: "1px solid rgba(51,65,85,0.45)",
+                    borderRadius: 10,
+                  }}
                 >
-                  <div style={{ fontSize: 10, color: cyan, fontWeight: 700 }}>{dim}</div>
-                  <div style={{ fontSize: 13, fontWeight: 800, color: levelColor, margin: "2px 0" }}>{score}</div>
-                  <div style={{ height: 3, background: "rgba(30,41,59,0.6)", borderRadius: 999, overflow: "hidden" }}>
-                    <div style={{ width: (score / 8) * 100 + "%", height: "100%", background: levelColor }} />
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
+                    <span style={{ fontSize: 13, color: text1, fontWeight: 700 }}>{dimMeta[dim].name}</span>
+                    <span style={{ fontSize: 12, color: cyan, fontWeight: 700 }}>{dim}</span>
+                  </div>
+                  <div style={{ fontSize: 15, fontWeight: 800, color: levelColor, margin: "4px 0" }}>{score}</div>
+                  <div style={{ height: 4, background: "rgba(30,41,59,0.7)", borderRadius: 999, overflow: "hidden" }}>
+                    <div
+                      style={{
+                        width: Math.min(100, (score / maxScore) * 100) + "%",
+                        height: "100%",
+                        background: levelColor,
+                      }}
+                    />
                   </div>
                 </div>
               );
@@ -289,16 +312,16 @@ export default function ProfileResultView({
             <div
               style={{
                 marginTop: 12,
-                padding: "10px 12px",
-                background: "rgba(239,68,68,0.06)",
-                border: "1px solid rgba(239,68,68,0.15)",
+                padding: "12px 14px",
+                background: "rgba(248,113,113,0.06)",
+                border: "1px solid rgba(248,113,113,0.2)",
                 borderRadius: 10,
               }}
             >
-              <div style={{ fontSize: 11, color: red, fontWeight: 700, marginBottom: 6 }}>▼ 需关注的维度</div>
+              <div style={{ fontSize: 12, color: red, fontWeight: 700, marginBottom: 6 }}>▼ 需关注的维度</div>
               {lowDims.map(function (dim) {
                 return (
-                  <div key={dim} style={{ fontSize: 12, color: gray3, lineHeight: 1.65, marginBottom: 4 }}>
+                  <div key={dim} style={{ fontSize: 14, color: text2, lineHeight: 1.7, marginBottom: 6 }}>
                     <span style={{ color: red, fontWeight: 700 }}>
                       {dim} {dimMeta[dim].name}：
                     </span>
@@ -319,8 +342,8 @@ export default function ProfileResultView({
             marginBottom: 18,
           }}
         >
-          <div style={{ fontSize: 11, color: blue, fontWeight: 700, marginBottom: 6 }}>🎯 你当前最值得做的一件事</div>
-          <div style={{ fontSize: 14, color: text1, lineHeight: 1.75, fontWeight: 500 }}>{action}</div>
+          <div style={{ fontSize: 12, color: blue, fontWeight: 700, marginBottom: 6 }}>🎯 你当前最值得做的一件事</div>
+          <div style={{ fontSize: 14.5, color: text1, lineHeight: 1.75, fontWeight: 500 }}>{action}</div>
         </div>
 
         <div
@@ -335,7 +358,7 @@ export default function ProfileResultView({
           <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
             <XiaoBei size={64} speaking={true} />
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 11, color: cyan, fontWeight: 600, marginBottom: 6 }}>小备的推荐</div>
+              <div style={{ fontSize: 12, color: cyan, fontWeight: 600, marginBottom: 6 }}>小备的推荐</div>
               <div style={{ fontSize: 14.5, color: text1, lineHeight: 1.75, marginBottom: 12 }}>
                 {recommendation.reason}
               </div>
@@ -346,7 +369,7 @@ export default function ProfileResultView({
                   }}
                   style={{
                     background: dark2,
-                    border: "1px solid rgba(6,182,212,0.4)",
+                    border: "1px solid rgba(34,211,238,0.4)",
                     borderRadius: 12,
                     padding: "14px 16px",
                     cursor: "pointer",
@@ -357,19 +380,19 @@ export default function ProfileResultView({
                     style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}
                   >
                     <div style={{ fontSize: 15, fontWeight: 700, color: cyan }}>{recommendedCase.title}</div>
-                    <div style={{ fontSize: 11, color: gray3 }}>{recommendedCase.timeline}</div>
+                    <div style={{ fontSize: 12, color: gray3 }}>{recommendedCase.timeline}</div>
                   </div>
-                  <div style={{ fontSize: 12, color: gray3, marginBottom: 8 }}>{recommendedCase.type}</div>
+                  <div style={{ fontSize: 13, color: gray3, marginBottom: 8 }}>{recommendedCase.type}</div>
                   <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                     {recommendedCase.tags.map(function (tag, index) {
                       return (
                         <span
                           key={index}
                           style={{
-                            fontSize: 11,
+                            fontSize: 12,
                             padding: "3px 10px",
-                            background: "rgba(6,182,212,0.1)",
-                            border: "1px solid rgba(6,182,212,0.2)",
+                            background: "rgba(34,211,238,0.1)",
+                            border: "1px solid rgba(34,211,238,0.25)",
                             color: cyan,
                             borderRadius: 999,
                           }}
@@ -379,7 +402,7 @@ export default function ProfileResultView({
                       );
                     })}
                   </div>
-                  <div style={{ marginTop: 10, fontSize: 12, color: cyan, fontWeight: 600 }}>点击进入学习 →</div>
+                  <div style={{ marginTop: 10, fontSize: 13, color: cyan, fontWeight: 600 }}>点击进入学习 →</div>
                 </div>
               )}
             </div>
@@ -388,7 +411,7 @@ export default function ProfileResultView({
 
         {recommendedCase && (
           <div style={{ marginBottom: 18 }}>
-            <div style={{ fontSize: 12, color: gray1, marginBottom: 10, fontWeight: 600 }}>🗺️ 为你规划的学习路径</div>
+            <div style={{ fontSize: 13, color: gray1, marginBottom: 10, fontWeight: 600 }}>🗺️ 为你规划的学习路径</div>
             <div
               style={{
                 background: dark2,
@@ -419,7 +442,7 @@ export default function ProfileResultView({
                             background: done
                               ? "rgba(34,197,94,0.15)"
                               : current
-                                ? "rgba(6,182,212,0.15)"
+                                ? "rgba(34,211,238,0.15)"
                                 : "rgba(30,41,59,0.8)",
                             border: "2px solid " + stepColor,
                             display: "flex",
@@ -427,16 +450,18 @@ export default function ProfileResultView({
                             justifyContent: "center",
                             margin: "0 auto 4px",
                             fontSize: 14,
+                            color: stepColor,
+                            fontWeight: 700,
                             transition: "all 0.2s",
                           }}
                         >
                           {done ? "✓" : index + 1}
                         </div>
-                        <div style={{ fontSize: 10, color: stepColor, fontWeight: 600, whiteSpace: "nowrap" }}>
+                        <div style={{ fontSize: 12, color: stepColor, fontWeight: 600, whiteSpace: "nowrap" }}>
                           {item.name}
                         </div>
-                        {current && <div style={{ fontSize: 9, color: cyan, marginTop: 2 }}>推荐</div>}
-                        {done && <div style={{ fontSize: 9, color: green, marginTop: 2 }}>已完成</div>}
+                        {current && <div style={{ fontSize: 12, color: cyan, marginTop: 2 }}>推荐</div>}
+                        {done && <div style={{ fontSize: 12, color: green, marginTop: 2 }}>已完成</div>}
                       </div>
                       {index < path.length - 1 && (
                         <div
@@ -453,7 +478,7 @@ export default function ProfileResultView({
                   );
                 })}
               </div>
-              <div style={{ marginTop: 10, fontSize: 11, color: gray3 }}>
+              <div style={{ marginTop: 10, fontSize: 12, color: gray3 }}>
                 进度 {learnedCases.length}/{CASE_ORDER.length} · 按推荐顺序学习效果更佳
               </div>
             </div>
@@ -467,10 +492,10 @@ export default function ProfileResultView({
               padding: "10px 20px",
               borderRadius: 10,
               background: "transparent",
-              border: "1px solid rgba(100,116,139,0.4)",
+              border: "1px solid rgba(148,163,184,0.4)",
               color: gray3,
               cursor: "pointer",
-              fontSize: 13,
+              fontSize: 14,
             }}
           >
             重新测评
